@@ -267,7 +267,7 @@ footer p{color:light-dark(#7b4456,#f1c4d1)}
 
 <section class="band nband" id="notes"><div class="wrap">
   <h2>我們的注意事項</h2>
-  <p class="lead">兩個人都能新增、修改、打勾確認，會即時同步到對方的手機。沒登入也看得到，修改要先登入。</p>
+  <p class="lead">兩個人都能新增、修改、打勾確認，會即時同步到對方的手機。</p>
   <div class="me">我是 <input id="who" maxlength="12" placeholder="輸入暱稱"> <span>（記在這台裝置，用來標示是誰寫的）</span></div>
   <div class="filters" id="nfilt"></div>
   <div class="ngrid" id="ngrid"></div>
@@ -312,7 +312,6 @@ footer p{color:light-dark(#7b4456,#f1c4d1)}
 </div></footer>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>window.FB_CONFIG={apiKey:"AIzaSyDBq_xQYoUGlnC7JTCxM_I9v7K95wq1Zvs",authDomain:"hokkaido-trip-2027-816b1.firebaseapp.com",projectId:"hokkaido-trip-2027-816b1",storageBucket:"hokkaido-trip-2027-816b1.firebasestorage.app",messagingSenderId:"689433096326",appId:"1:689433096326:web:28ebaa8fdee22b6ea5e107"};</script>
 <script>
@@ -406,7 +405,7 @@ let db=null,mode='wait',items=[],trip={done:{},memo:{}},tripExists=false,readOnl
 const syncEl=document.getElementById('sync');
 function setSync(t,ok){syncEl.textContent=t;syncEl.classList.toggle('ok',!!ok)}
 const qs={};function queue(path,fn){const p=(qs[path]||Promise.resolve()).then(fn).catch(onErr);qs[path]=p;return p}
-function onErr(e){if(e&&(e.code==='permission-denied'||e.code==='unauthenticated')){setSync('需要登入才能修改',false);openLogin()}else{console.warn(e)}}
+function onErr(e){if(e&&e.code==='permission-denied'){setSync('資料庫拒絕存取',false)}else{console.warn(e)}}
 function localSave(){store.set('hk_items',items);store.set('hk_trip',trip)}
 function startLocal(){mode='local';items=store.get('hk_items',null);if(!items){items=SEEDDATA.map(x=>Object.assign({},x))}
  trip=store.get('hk_trip',{done:{},memo:{}});setSync('只存在這台裝置',false);renderAll()}
@@ -417,16 +416,16 @@ function openLogin(){lm.hidden=false;document.getElementById('lmsg').textContent
 document.getElementById('lc').onclick=()=>{lm.hidden=true};
 authb.onclick=()=>{if(user){firebase.auth().signOut()}else openLogin()};
 document.getElementById('lf').addEventListener('submit',async e=>{e.preventDefault();const m=document.getElementById('lmsg');m.textContent='登入中…';
- try{await firebase.auth().signInWithEmailAndPassword(document.getElementById('le').value.trim(),document.getElementById('lp').value);lm.hidden=true;document.getElementById('lp').value=''}
+ try{await Promise.reject(document.getElementById('le').value.trim(),document.getElementById('lp').value);lm.hidden=true;document.getElementById('lp').value=''}
  catch(err){m.textContent=/network/.test(err.code||'')?'沒有網路，連上後再試一次':'Email 或密碼不對，再試一次'}});
-function syncLabel(){if(mode!=='db')return;setSync(user?'兩人同步中':'只能看・登入可編輯',!!user);authb.textContent=user?'登出':'登入編輯';authb.hidden=false}
+function syncLabel(){if(mode!=='db')return;setSync('兩人同步中',true)}
 function maybeSeed(){if(!user||seeded||!serverSeen||items.length)return;seeded=true;const bt=db.batch();SEEDDATA.forEach(x=>{const d=Object.assign({},x);delete d.id;bt.set(db.collection('items').doc(x.id),d)});bt.commit().catch(onErr)}
 async function startDb(){
  if(!window.firebase||!window.FB_CONFIG||!FB_CONFIG.apiKey){startLocal();return}
  try{firebase.initializeApp(FB_CONFIG);try{await firebase.firestore().enablePersistence({synchronizeTabs:true})}catch(e){}}catch(e){console.warn(e);startLocal();return}
- db=firebase.firestore();mode='db';readOnly=true;setSync('連線中…',false);
+ db=firebase.firestore();mode='db';readOnly=false;user=true;setSync('連線中…',false);
  const timer=setTimeout(()=>{if(!serverSeen)setSync(items.length?'離線中・顯示上次資料':'資料暫時連不上',false)},10000);
- firebase.auth().onAuthStateChanged(u=>{user=u;readOnly=!u;syncLabel();renderAll();maybeSeed()});
+ syncLabel();renderAll();
  db.collection('items').onSnapshot({includeMetadataChanges:true},sn=>{items=sn.docs.map(d=>Object.assign({id:d.id},d.data()));if(!sn.metadata.fromCache){serverSeen=true;clearTimeout(timer);syncLabel()}renderLists();renderNotes();maybeSeed()},e=>{clearTimeout(timer);onErr(e)});
  db.doc('state/trip').onSnapshot(sn=>{tripExists=sn.exists;const d=sn.exists?sn.data():{};trip={done:Object.assign({},d.done||{}),memo:Object.assign({},d.memo||{})};renderDay(false)},e=>onErr(e));
 }
