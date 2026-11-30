@@ -324,10 +324,10 @@ const MODES={walk:'步行',bus:'巴士',tram:'市電',train:'JR',rope:'纜車',f
 const DAYCOL=['#DD3F62','#F08A4B','#3FA7A0','#9A5BD1','#2F7FD1','#E2A42B','#D2508F'];
 // stop: [id,day,time,name,lon,lat,kind,modeToHere,legNote,note,alt,tag]
 const S=[
- ['tpe',1,'',"台灣桃園",138.3,40.45,'virt','','',''],
+ ['tpe',1,'',"台灣桃園",0,0,'virt','','',''],
  ['hkd',1,'16:30','函館機場',140.8219,41.7700,'transit','fly','航班 JX860（待電子機票確認）','入境、領行李後搭機場巴士'],
  ['hst',1,'17:40','函館站',140.7266,41.7738,'transit','bus','機場巴士約 20 分','站前就是飯店方向'],
- ['ctm',1,'18:00','Century Marina Hakodate',140.7247,41.7718,'hotel','walk','拖行李 10–15 分','入住、附近晚餐，今晚不排散步',0,'w'],
+ ['ctm',1,'18:00','函館世紀濱海酒店',140.7247,41.7718,'hotel','walk','拖行李 10–15 分','入住、附近晚餐，今晚不排散步',0,'w'],
  ['ctm2',2,'10:00','從飯店出發',140.7247,41.7718,'hotel','','','早上路面最滑，晚一點出門'],
  ['mjk',2,'10:15','函館明治館',140.7205,41.7686,'spot','taxi','計程車約 5 分','室內，先暖身'],
  ['knm',2,'10:45','金森紅磚倉庫・午餐',140.7178,41.7666,'food','walk','約 3–8 分','購物＋午餐，躲最冷的上午'],
@@ -336,7 +336,7 @@ const S=[
  ['mth',2,'16:15','函館山山頂',140.7046,41.7590,'spot','rope','纜車約 3 分','白天雪景→17:13 日落→藍調夜景；強風會停駛',.334,'w'],
  ['rpw2',2,'17:50','搭纜車下山・山麓站',140.7140,41.7600,'transit','rope','纜車約 3 分','登山道路冬季封閉，上下山都只能搭纜車；到山腳再叫計程車'],
  ['hmz',2,'18:05','八幡坂・元町點燈',140.7128,41.7638,'spot','taxi','山麓站搭計程車約 3 分','點燈日落～22:00（今年期間待公布）；坡道結冰，下坡慢慢走',0,'w'],
- ['jjg',2,'18:40','末広町・十字街晚餐',140.7183,41.7635,'food','walk','下坡約 5–10 分','吃完搭市電回函館站前'],
+ ['jjg',2,'18:40','末廣町・十字街晚餐',140.7183,41.7635,'food','walk','下坡約 5–10 分','吃完搭市電回函館站前'],
  ['ctm3',2,'20:00','回飯店',140.7247,41.7718,'hotel','tram','市電約 5 分',''],
  ['asi',3,'08:30','函館朝市早餐',140.7262,41.7728,'food','walk','3–7 分','早餐吃海鮮丼，早上人少'],
  ['ctm4',3,'10:30','回飯店休息',140.7247,41.7718,'hotel','walk','3–7 分','中午補眠，晚上才有體力',0,'w'],
@@ -350,11 +350,11 @@ const S=[
  ['tkm',4,'14:00','第一瀧本館',141.1480,42.4973,'hotel','bus','巴士約 15 分＋步行 5 分','先寄放行李、輕裝出門'],
  ['jgk',4,'14:30','地獄谷短遊',141.1505,42.4985,'spot','walk','雪地 10–15 分','冷空氣裡蒸氣更明顯；15:30 前回飯店',0,'w'],
  ['tkm2',4,'15:30','回飯店休息・晚餐',141.1480,42.4973,'hotel','walk','10–15 分','晚餐方案與可用泡湯設施待確認'],
- ['onb',4,'19:30','鬼火の路（地獄谷夜間點燈）',141.1500,42.4982,'spot','walk','約 5–10 分','日落～21:30 全年點燈，約 450m 平緩步道；冷就走一小段回來',0,'w'],
+ ['onb',4,'19:30','鬼火之路（地獄谷夜間點燈）',141.1500,42.4982,'spot','walk','約 5–10 分','日落～21:30 全年點燈，約 450m 平緩步道；冷就走一小段回來',0,'w'],
  ['tkm4',4,'20:15','回飯店',141.1480,42.4973,'hotel','walk','約 5–10 分',''],
  ['tkm3',5,'09:10','第一滝本前站牌',141.1478,42.4968,'transit','','','09:24 高速おんせん号（完全預約制）'],
  ['k23',5,'11:15','札幌 北2西3',141.3518,43.0646,'transit','bus','約 1 小時 51 分，雪天可能延誤','下午不排需要準時的行程；下車後叫計程車',0,'w'],
- ['mgw',5,'11:40','三井花園飯店 札幌 West',141.3492,43.0674,'hotel','taxi','計程車約 5 分（帶行李）','先寄放行李'],
+ ['mgw',5,'11:40','札幌三井花園飯店西館',141.3492,43.0674,'hotel','taxi','計程車約 5 分（帶行李）','先寄放行李'],
  ['sst',5,'12:00','札幌站商圈・午餐購物',141.3508,43.0686,'food','walk','4–5 分','整個下午都在室內與地下街'],
  ['mgw2',5,'18:30','回飯店',141.3492,43.0674,'hotel','walk','4–5 分',''],
  ['mgw3',6,'09:15','從飯店出發',141.3492,43.0674,'hotel','','',''],
@@ -371,9 +371,9 @@ const S=[
  ['ssk',6,'18:45','薄野晚餐',141.3532,43.0555,'food','walk','約 3–5 分',''],
  ['mgw4',6,'20:00','回飯店',141.3492,43.0674,'hotel','sub','南北線 すすきの→さっぽろ',''],
  ['mgw5',7,'10:00','退房',141.3492,43.0674,'hotel','','',''],
- ['sst2',7,'10:30','札幌站・JR 快速 Airport',141.3508,43.0686,'transit','walk','4–5 分','下雪時列車可能延誤，提早出門'],
+ ['sst2',7,'10:30','札幌站・JR 快速機場線',141.3508,43.0686,'transit','walk','4–5 分','下雪時列車可能延誤，提早出門'],
  ['cts',7,'11:30','新千歲機場 國際線',141.6810,42.7875,'transit','train','約 40 分','報到；起飛 15:20（待核對）'],
- ['tpe2',7,'15:20','回台灣',139.2,40.35,'virt','fly','',''],
+ ['tpe2',7,'15:20','回台灣',0,0,'virt','fly','',''],
 ].map(a=>({id:a[0],day:a[1],t:a[2],name:a[3],lon:a[4],lat:a[5],kind:a[6],mode:a[7],leg:a[8],note:a[9],alt:a[10]||0,w:a[11]==='w',xy:P(a[4],a[5])}));
 const DAYS=[
  {d:1,date:'2/17',wd:'三',title:'抵達函館',city:'函館',sun:['6:29','17:12'],tp:[1.8,-5.7],
@@ -386,7 +386,7 @@ const DAYS=[
   why:['五稜郭從中午改到傍晚：「五稜星の夢」點燈期間是 2026/12/1–2027/2/28，日落點燈到 19:00。','點燈期間五稜郭塔只開到 18:00，16:15 上塔，剛好看到日落前後星形慢慢亮起來。','中午回飯店休息，把體力留給晚上。'],
   bk:['5 系統巴士班次不合 → 從飯店直接搭計程車到五稜郭塔前（約 4 公里），不搭市電再走 15–25 分雪地。','雪很大 → 只上展望台，不下去護城河散步。','若 Day 2 沒看到夜景 → 19:00 搭市電到十字街，上行末班約 20:30。']},
  {d:4,date:'2/20',wd:'六',title:'搭北斗到登別溫泉',city:'登別',sun:['6:25','17:14'],tp:null,
-  why:['地獄谷排在 14:30–15:30，是當天最後一段明亮又相對不冷的時間；15:30 前回飯店，避開傍晚結冰。','晚上加一段「鬼火の路」：地獄谷步道全年日落～21:30 點燈，第一瀧本館就在旁邊，晚餐後走一小段很浪漫。'],
+  why:['地獄谷排在 14:30–15:30，是當天最後一段明亮又相對不冷的時間；15:30 前回飯店，避開傍晚結冰。','晚上加一段「鬼火之路」：地獄谷步道全年日落～21:30 點燈，第一瀧本館就在旁邊，晚餐後走一小段很浪漫。'],
   bk:['火車或巴士延誤、天氣差 → 取消地獄谷，直接在飯店休息。','不延伸大湯沼、天然足湯或森林步道。']},
  {d:5,date:'2/21',wd:'日',title:'登別 → 札幌站商圈',city:'札幌',sun:['6:25','17:13'],tp:[0.4,-6.2],
   why:['雪天巴士可能誤點，下午只排札幌站周邊的百貨與地下街，不排需要準時的行程。','2027 札幌雪祭是 2/4–2/11，我們到的時候已經結束，大通公園不會有大雪像。'],
@@ -417,7 +417,7 @@ function onErr(e){if(e&&e.code==='permission-denied'){setSync('資料庫拒絕�
 function localSave(){store.set('hk_items',items);store.set('hk_trip',trip)}
 function startLocal(){mode='local';items=store.get('hk_items',null);if(!items){items=SEEDDATA.map(x=>Object.assign({},x))}
  trip=store.get('hk_trip',{done:{},memo:{}});setSync('只存在這台裝置',false);renderAll()}
-const SEEDDATA=[{"id": "n01", "kind": "note", "cat": "交通", "done": false, "at": 1, "text": "北斗（2/20）指定席：2027/1/20 台灣 09:00（日本 10:00）開賣。首選北斗 9 號 10:45，備選 7 號 10:05。兩人同一筆訂單買相鄰座位。", "by": ""}, {"id": "n02", "kind": "note", "cat": "交通", "done": false, "at": 2, "text": "高速おんせん号 2/21：第一滝本前 09:24 上車 → 札幌 北2西3 11:15。完全預約制、網路先付款，最晚發車前 2 小時。開賣日、座位、行李尺寸與件數待確認。", "by": ""}, {"id": "n03", "kind": "note", "cat": "交通", "done": false, "at": 3, "text": "登別站 → 溫泉區的道南巴士班次，還沒配對北斗到站時間。", "by": ""}, {"id": "n04", "kind": "note", "cat": "交通", "done": false, "at": 4, "text": "五稜郭 5 系統巴士（函館站前 4 號乘車處）：冬季去回程班次待確認。行程改成傍晚去，回程可搭市電。", "by": ""}, {"id": "n05", "kind": "note", "cat": "交通", "done": false, "at": 5, "text": "JR 快速 Airport 指定席：1/23 台灣 09:00 開賣，是否要買還沒決定。", "by": ""}, {"id": "n06", "kind": "note", "cat": "溫泉", "done": false, "at": 6, "text": "兩人都有刺青：三間飯店大浴場的規定都要確認，不能假設可以使用，也不能假設可以一起泡。", "by": ""}, {"id": "n07", "kind": "note", "cat": "溫泉", "done": false, "at": 7, "text": "第一瀧本館有沒有適合兩人的私人泡湯替代方案，待確認（不能假設有）。", "by": ""}, {"id": "n08", "kind": "note", "cat": "住宿", "done": false, "at": 8, "text": "函館 Century Marina：最終房型與 Queen／Double 床型待確認。", "by": ""}, {"id": "n09", "kind": "note", "cat": "住宿", "done": false, "at": 9, "text": "第一瀧本館：房型與晚餐方案待確認，尤其晚餐是不是螃蟹吃到飽。", "by": ""}, {"id": "n10", "kind": "note", "cat": "住宿", "done": false, "at": 10, "text": "札幌三井花園 West：有沒有含早餐待確認。11:40 抵達時先寄放行李，不假設能提早入住。", "by": ""}, {"id": "n11", "kind": "note", "cat": "機票", "done": false, "at": 11, "text": "去程 JX860、回程航班與正式起降時間要用電子機票核對；座位 40A／40C 是否相鄰、每人每段 20 公斤託運行李、報到截止時間也要確認。", "by": ""}, {"id": "n12", "kind": "note", "cat": "天氣", "done": false, "at": 12, "text": "出發前一週看預報，決定函館 Day 2／Day 3 要不要互換；前一天和當天再看纜車、步道與交通狀況。", "by": ""}, {"id": "n13", "kind": "note", "cat": "天氣", "done": false, "at": 13, "text": "函館山纜車冬季 10:00–21:00，上行末班 20:30，強風會停駛；冬季登山道路封閉。出發前再查一次。", "by": ""}, {"id": "n14", "kind": "note", "cat": "天氣", "done": true, "at": 14, "text": "五稜郭塔點燈期間只開到 18:00；「五稜星の夢」2026/12/1–2027/2/28，日落點燈到 19:00。", "by": ""}, {"id": "n15", "kind": "note", "cat": "交通", "done": false, "at": 15, "text": "走路 15 分以上改搭計程車：飯店→明治館、金森倉庫→八幡坂上方、纜車下山→十字街、札幌北2西3→飯店、飯店→大通公園、狸小路→電視塔、電視塔→薄野。函館、札幌可用 Uber Taxi；登別溫泉不在 Uber 服務區列表，叫車請找飯店櫃台。", "by": ""}, {"id": "t01", "kind": "todo", "cat": "", "done": false, "at": 101, "text": "確認兩人護照效期", "by": ""}, {"id": "t02", "kind": "todo", "cat": "", "done": false, "at": 102, "text": "1/20 台灣 09:00 買北斗車票（相鄰座位）", "by": ""}, {"id": "t03", "kind": "todo", "cat": "", "done": false, "at": 103, "text": "預約 2/21 高速おんせん号", "by": ""}, {"id": "t04", "kind": "todo", "cat": "", "done": false, "at": 104, "text": "詢問三間飯店刺青與泡湯規定", "by": ""}, {"id": "t05", "kind": "todo", "cat": "", "done": false, "at": 105, "text": "核對電子機票、座位與行李額度", "by": ""}, {"id": "t06", "kind": "todo", "cat": "", "done": false, "at": 106, "text": "準備日本上網（網卡或 eSIM）", "by": ""}, {"id": "t07", "kind": "todo", "cat": "", "done": false, "at": 107, "text": "出發前一週看預報，決定 Day 2/3 是否互換", "by": ""}, {"id": "p01", "kind": "pack", "cat": "", "done": false, "at": 201, "text": "防滑防水雪靴（或可套的冰爪）", "by": ""}, {"id": "p02", "kind": "pack", "cat": "", "done": false, "at": 202, "text": "發熱衣、保暖中層", "by": ""}, {"id": "p03", "kind": "pack", "cat": "", "done": false, "at": 203, "text": "防風防水外套", "by": ""}, {"id": "p04", "kind": "pack", "cat": "", "done": false, "at": 204, "text": "手套、毛帽、圍巾", "by": ""}, {"id": "p05", "kind": "pack", "cat": "", "done": false, "at": 205, "text": "暖暖包", "by": ""}, {"id": "p06", "kind": "pack", "cat": "", "done": false, "at": 206, "text": "乳液、護唇膏（暖氣很乾）", "by": ""}, {"id": "p07", "kind": "pack", "cat": "", "done": false, "at": 207, "text": "行動電源（低溫耗電快）", "by": ""}, {"id": "p08", "kind": "pack", "cat": "", "done": false, "at": 208, "text": "太陽眼鏡（雪地反光）", "by": ""}];
+const SEEDDATA=[{"id": "n01", "kind": "note", "cat": "交通", "done": false, "at": 1, "text": "北斗（2/20）指定席：2027/1/20 台灣 09:00（日本 10:00）開賣。首選北斗 9 號 10:45，備選 7 號 10:05。兩人同一筆訂單買相鄰座位。", "by": ""}, {"id": "n02", "kind": "note", "cat": "交通", "done": false, "at": 2, "text": "高速おんせん号 2/21：第一滝本前 09:24 上車 → 札幌 北2西3 11:15。完全預約制、網路先付款，最晚發車前 2 小時。開賣日、座位、行李尺寸與件數待確認。", "by": ""}, {"id": "n03", "kind": "note", "cat": "交通", "done": false, "at": 3, "text": "登別站 → 溫泉區的道南巴士班次，還沒配對北斗到站時間。", "by": ""}, {"id": "n04", "kind": "note", "cat": "交通", "done": false, "at": 4, "text": "五稜郭 5 系統巴士（函館站前 4 號乘車處）：冬季去回程班次待確認。行程改成傍晚去，回程可搭市電。", "by": ""}, {"id": "n05", "kind": "note", "cat": "交通", "done": false, "at": 5, "text": "JR 快速 Airport 指定席：1/23 台灣 09:00 開賣，是否要買還沒決定。", "by": ""}, {"id": "n06", "kind": "note", "cat": "溫泉", "done": false, "at": 6, "text": "兩人都有刺青：三間飯店大浴場的規定都要確認，不能假設可以使用，也不能假設可以一起泡。", "by": ""}, {"id": "n07", "kind": "note", "cat": "溫泉", "done": false, "at": 7, "text": "第一瀧本館有沒有適合兩人的私人泡湯替代方案，待確認（不能假設有）。", "by": ""}, {"id": "n08", "kind": "note", "cat": "住宿", "done": false, "at": 8, "text": "函館世紀濱海酒店：最終房型與 Queen／Double 床型待確認。", "by": ""}, {"id": "n09", "kind": "note", "cat": "住宿", "done": false, "at": 9, "text": "第一瀧本館：房型與晚餐方案待確認，尤其晚餐是不是螃蟹吃到飽。", "by": ""}, {"id": "n10", "kind": "note", "cat": "住宿", "done": false, "at": 10, "text": "札幌三井花園飯店西館：有沒有含早餐待確認。11:40 抵達時先寄放行李，不假設能提早入住。", "by": ""}, {"id": "n11", "kind": "note", "cat": "機票", "done": false, "at": 11, "text": "去程 JX860、回程航班與正式起降時間要用電子機票核對；座位 40A／40C 是否相鄰、每人每段 20 公斤託運行李、報到截止時間也要確認。", "by": ""}, {"id": "n12", "kind": "note", "cat": "天氣", "done": false, "at": 12, "text": "出發前一週看預報，決定函館 Day 2／Day 3 要不要互換；前一天和當天再看纜車、步道與交通狀況。", "by": ""}, {"id": "n13", "kind": "note", "cat": "天氣", "done": false, "at": 13, "text": "函館山纜車冬季 10:00–21:00，上行末班 20:30，強風會停駛；冬季登山道路封閉。出發前再查一次。", "by": ""}, {"id": "n14", "kind": "note", "cat": "天氣", "done": true, "at": 14, "text": "五稜郭塔點燈期間只開到 18:00；「五稜星の夢」2026/12/1–2027/2/28，日落點燈到 19:00。", "by": ""}, {"id": "n15", "kind": "note", "cat": "交通", "done": false, "at": 15, "text": "走路 15 分以上改搭計程車：飯店→明治館、金森倉庫→八幡坂上方、纜車下山→十字街、札幌北2西3→飯店、飯店→大通公園、狸小路→電視塔、電視塔→薄野。函館、札幌可用 Uber Taxi；登別溫泉不在 Uber 服務區列表，叫車請找飯店櫃台。", "by": ""}, {"id": "t01", "kind": "todo", "cat": "", "done": false, "at": 101, "text": "確認兩人護照效期", "by": ""}, {"id": "t02", "kind": "todo", "cat": "", "done": false, "at": 102, "text": "1/20 台灣 09:00 買北斗車票（相鄰座位）", "by": ""}, {"id": "t03", "kind": "todo", "cat": "", "done": false, "at": 103, "text": "預約 2/21 高速おんせん号", "by": ""}, {"id": "t04", "kind": "todo", "cat": "", "done": false, "at": 104, "text": "詢問三間飯店刺青與泡湯規定", "by": ""}, {"id": "t05", "kind": "todo", "cat": "", "done": false, "at": 105, "text": "核對電子機票、座位與行李額度", "by": ""}, {"id": "t06", "kind": "todo", "cat": "", "done": false, "at": 106, "text": "準備日本上網（網卡或 eSIM）", "by": ""}, {"id": "t07", "kind": "todo", "cat": "", "done": false, "at": 107, "text": "出發前一週看預報，決定 Day 2/3 是否互換", "by": ""}, {"id": "p01", "kind": "pack", "cat": "", "done": false, "at": 201, "text": "防滑防水雪靴（或可套的冰爪）", "by": ""}, {"id": "p02", "kind": "pack", "cat": "", "done": false, "at": 202, "text": "發熱衣、保暖中層", "by": ""}, {"id": "p03", "kind": "pack", "cat": "", "done": false, "at": 203, "text": "防風防水外套", "by": ""}, {"id": "p04", "kind": "pack", "cat": "", "done": false, "at": 204, "text": "手套、毛帽、圍巾", "by": ""}, {"id": "p05", "kind": "pack", "cat": "", "done": false, "at": 205, "text": "暖暖包", "by": ""}, {"id": "p06", "kind": "pack", "cat": "", "done": false, "at": 206, "text": "乳液、護唇膏（暖氣很乾）", "by": ""}, {"id": "p07", "kind": "pack", "cat": "", "done": false, "at": 207, "text": "行動電源（低溫耗電快）", "by": ""}, {"id": "p08", "kind": "pack", "cat": "", "done": false, "at": 208, "text": "太陽眼鏡（雪地反光）", "by": ""}];
 let user=null,seeded=false,serverSeen=false;
 const authb=document.getElementById('authb'),lm=document.getElementById('login');
 function openLogin(){lm.hidden=false;document.getElementById('lmsg').textContent='';setTimeout(()=>document.getElementById('le').focus(),50)}
@@ -540,9 +540,13 @@ const DIP={xy:P(141.1505,42.4985),r:.28};
 const FLATS=[[P(140.74,41.785),4.5],[P(141.35,43.065),7],[P(141.10,42.45),2],[P(140.82,41.77),2],[P(141.68,42.79),4]];
 const nz=(x,y)=>Math.sin(x*.21+Math.cos(y*.17))*.5+Math.sin(y*.13+x*.07)*.35+Math.sin((x+y)*.31)*.15;
 function sdist(x,y){let m=1e9;const n=COAST.length;for(let i=0,j=n-1;i<n;j=i++){const[a,b]=COAST[j],[c,d]=COAST[i],ex=c-a,ey=d-b,l=ex*ex+ey*ey,t=l?Math.max(0,Math.min(1,((x-a)*ex+(y-b)*ey)/l)):0,dx=x-a-ex*t,dy=y-b-ey*t;m=Math.min(m,dx*dx+dy*dy)}m=Math.sqrt(m);return inPoly([x,y],COAST)?m:-m}
-function hgt(x,y){return inPoly([x,y],COAST)?.012:-.02}
+function hgt(x,y){return inPoly([x,y],COAST)||inPoly([x,y],TAIWAN)?.012:-.02}
 const GM={hkd:'函館空港',hst:'函館駅',ctm:'センチュリーマリーナ函館',mjk:'はこだて明治館',knm:'金森赤レンガ倉庫',hmz:'八幡坂 函館',mtm:'函館ハリストス正教会',rpw:'函館山ロープウェイ 山麓駅',mth:'函館山展望台',jjg:'十字街 電停 函館',asi:'函館朝市',gtw:'五稜郭タワー',gpk:'五稜郭公園',gdn:'五稜郭公園前 電停',nst:'登別駅',tkm:'第一滝本館',tkm3:'第一滝本前 バス停',jgk:'登別地獄谷',ocn:'小樽運河 浅草橋',skm:'堺町通り 小樽',mbx:'小樽オルゴール堂 本館',otr:'小樽駅',mot:'南小樽駅',onb:'登別地獄谷 鬼火の路',mgw:'三井ガーデンホテル札幌ウエスト',sst:'札幌駅',odr:'大通公園',plt:'ポールタウン 札幌',tnk:'狸小路商店街',tvt:'さっぽろテレビ塔',ssk:'すすきの駅',cts:'新千歳空港 国際線ターミナル'};
 const gmUrl=s=>{const q=GM[s.id]||GM[s.id.replace(/\d+$/,'')];return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q||(s.lat+','+s.lon))};
+const TWC=[139.2,40.85],TWK=.13,twP=(lo,la)=>[TWC[0]+(lo-121)*TWK*1.24,TWC[1]+(la-23.7)*TWK];
+const TW_LL=[[121.54,25.30],[121.75,25.15],[122.0,25.0],[121.85,24.6],[121.62,23.98],[121.45,23.4],[121.15,22.75],[120.85,21.9],[120.72,21.95],[120.6,22.37],[120.27,22.6],[120.1,23.0],[120.15,23.5],[120.4,24.1],[120.5,24.3],[120.9,24.8],[121.1,25.05],[121.4,25.2]].map(([a,b])=>twP(a,b));
+const TAIWAN=TW_LL.map(([a,b])=>P(a,b));
+{const ty=twP(121.23,25.08);for(const s of S)if(s.kind==='virt'){s.lon=ty[0];s.lat=ty[1];s.xy=P(ty[0],ty[1])}}
 const CITY=[['函館',140.735,41.79],['登別溫泉',141.147,42.50],['札幌',141.35,43.07],['新千歲機場',141.68,42.79]].map(c=>({n:c[0],xy:P(c[1],c[2])}));
 
 const box=document.getElementById('mapbox'),glc=document.getElementById('gl'),cv=document.getElementById('cv'),ctx=cv.getContext('2d'),cap=document.getElementById('cap');
@@ -593,7 +597,7 @@ function buildCity(){
   for(let i=0;i<10;i++){const a=O[i],b=O[(i+1)%10];for(let k=0;k<8;k++){const t=k/8;boxAt(a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,.008,.008,.006,[1,.85,.5],[1,.85,.5],2.2,0,base)}}
   const tw=P(140.7539,41.7946);boxAt(tw[0],tw[1],.022,.022,.09,[.95,.95,.97],[.8,.8,.85],.8);boxAt(tw[0],tw[1],.04,.04,.018,[.85,.9,.98],[.9,.9,.95],1.2,.09)}
 }
-function landMesh(){const p=COAST.slice();let ar=0;for(let i=0;i<p.length;i++){const a=p[i],b=p[(i+1)%p.length];ar+=a[0]*b[1]-b[0]*a[1]}if(ar<0)p.reverse();
+function landMesh(src){const p=(src||COAST).slice();let ar=0;for(let i=0;i<p.length;i++){const a=p[i],b=p[(i+1)%p.length];ar+=a[0]*b[1]-b[0]*a[1]}if(ar<0)p.reverse();
  const cr=(a,b,c)=>(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]),ins=(q,a,b,c)=>cr(a,b,q)>=0&&cr(b,c,q)>=0&&cr(c,a,q)>=0;
  const idx=p.map((_,i)=>i),T=[];let guard=0;
  while(idx.length>3&&guard++<20000){let f=false;for(let i=0;i<idx.length;i++){const ia=idx[(i+idx.length-1)%idx.length],ib=idx[i],ic=idx[(i+1)%idx.length],a=p[ia],b=p[ib],c=p[ic];if(cr(a,b,c)<=0)continue;let ok=true;for(const j of idx){if(j===ia||j===ib||j===ic)continue;if(ins(p[j],a,b,c)){ok=false;break}}if(ok){T.push([a,b,c]);idx.splice(i,1);f=true;break}}if(!f)break}
@@ -608,7 +612,7 @@ try{if(!gl)throw new Error('no webgl');prog=gl.createProgram();gl.attachShader(p
  if(!gl.getProgramParameter(prog,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(prog));gl.useProgram(prog);
  for(const a of ['aXY','aB','aZ','aN','aC','aE'])LOC[a]=gl.getAttribLocation(prog,a);for(const u of ['uVP','uEx','uL','uLC','uAmb','uFog','uEye','uWarm','uFN','uFF','uNight'])LOC[u]=gl.getUniformLocation(prog,u);
  meshes.push({m:upload([-400,-400,-.004,0,0,0,1,1,1,1,0, 400,-400,-.004,0,0,0,1,1,1,1,0, 400,400,-.004,0,0,0,1,1,1,1,0, -400,-400,-.004,0,0,0,1,1,1,1,0, 400,400,-.004,0,0,0,1,1,1,1,0, -400,400,-.004,0,0,0,1,1,1,1,0]),sea:1});
- meshes.push({m:landMesh()});
+ meshes.push({m:landMesh()});meshes.push({m:landMesh(TAIWAN)});
 
  buildCity();meshes.push({m:upload(BV)});glOK=true}catch(e){console.warn(e);box.insertAdjacentHTML('beforeend','<p style="position:absolute;inset:auto 16px 80px;background:var(--card);padding:10px 14px;border-radius:14px">這個瀏覽器不支援 3D 顯示，請用右側清單與 Google 地圖連結。</p>')}
 function bind(m){gl.bindBuffer(gl.ARRAY_BUFFER,m.b);const S4=ST*4;const at=(n,size,off)=>{gl.enableVertexAttribArray(LOC[n]);gl.vertexAttribPointer(LOC[n],size,gl.FLOAT,false,S4,off*4)};
@@ -664,7 +668,7 @@ function drawOverlay(now){const g=ctx;g.setTransform(DPR,0,0,DPR,0,0);g.clearRec
  const ms=(mapDay?S.filter(s=>s.day===mapDay):uniqStops()).map(s=>({s,p:proj(s.xy[0],s.xy[1],s.kind==='virt'?0:gz(s))})).filter(o=>o.p).sort((a,b)=>b.p[2]-a.p[2]);
  hits=[];
  for(const o of ms){const p=o.p,s=o.s;if(p[0]<-40||p[0]>W+40||p[1]<-40||p[1]>H+40)continue;const isSel=sel&&sel.id===s.id;
-  if(s.kind==='virt'){label(p[0],p[1]-8,s.day===1?'從台灣出發':'飛回台灣','#2F7FD1',rects,true);continue}
+  if(s.kind==='virt'){if(!mapDay)continue;label(p[0],p[1]-8,s.day===1?'從台灣出發':'飛回台灣','#2F7FD1',rects,true);continue}
   g.fillStyle='rgba(40,30,60,.25)';g.beginPath();g.ellipse(p[0],p[1],7,3,0,0,Math.PI*2);g.fill();
   g.strokeStyle=night?'#ffffffaa':'#3B2A3A88';g.lineWidth=2;g.beginPath();g.moveTo(p[0],p[1]);g.lineTo(p[0],p[1]-14);g.stroke();
   const y=p[1]-26,r=isSel?15:12;
@@ -673,6 +677,7 @@ function drawOverlay(now){const g=ctx;g.setTransform(DPR,0,0,DPR,0,0);g.clearRec
   hits.push({s,x:p[0],y});if(mapDay||cam.d<12)label(p[0],y-r-14,s.name,night?'#F7EBF1':'#3B2A3A',rects,isSel)}
  if(typeof drawVehicle==='function'){if(travel){const k=Math.min(1,(now-travel.st)/travel.dur),e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2,v=vlist.find(v=>v.L.a===travel.a&&v.L.b===travel.b);if(v)drawVehicle(v.pts,e,travel.b.mode,tm,true)}
   else if(mapDay&&!playing){vlist.forEach((v,i)=>{if(!v.L.b.mode)return;const a=v.pts[0],b=v.pts[28],len=a&&b?Math.hypot(a[0]-b[0],a[1]-b[1]):200;if(len<110)return;const per=legDur(v.L.a,v.L.b)/1000;drawVehicle(v.pts,(tm/per+i*.37)%1,v.L.b.mode,tm,false)})}}
+ {const tc=P(TWC[0],TWC[1]-.02),p=proj(tc[0],tc[1],.02);if(p)label(p[0],p[1]+30,'台灣',night?'#ffd77a':'#DD3F62',rects,true,15)}
  if(cam.d>45)for(const c of CITY){const p=proj(c.xy[0],c.xy[1],.05*ex);if(p)label(p[0],p[1]+24,c.n,night?'#ffd77a':'#DD3F62',rects,true,15)}
  if(!reduce){g.fillStyle='rgba(255,255,255,.85)';for(const f of flakes){f.y+=f.s/60;if(f.y>1.02){f.y=-.02;f.x=Math.random()}const x=(f.x+Math.sin(tm*.6+f.w)*.01)*W;g.beginPath();g.arc(x,f.y*H,f.r,0,Math.PI*2);g.fill()}}}
 function loop(now){if(anim){const k=Math.min(1,(now-anim.t)/anim.dur),e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;for(const p of ['tx','ty','yaw','pitch'])cam[p]=anim.a[p]+(anim.b[p]-anim.a[p])*e;
@@ -685,7 +690,7 @@ function flyTo(b,dur=1500,cb){const a={tx:cam.tx,ty:cam.ty,d:cam.d,yaw:cam.yaw,p
  const dist=Math.hypot(b.tx-a.tx,b.ty-a.ty);const hop=Math.min(1.2,dist/Math.max(a.d,b.d)*.5);
  if(reduce){Object.assign(cam,b);dirty=true;cb&&cb();return}anim={a,b,t:performance.now(),dur,hop,cb}}
 function fit(list,pad=1.45){let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;for(const s of list){x0=Math.min(x0,s.xy[0]);x1=Math.max(x1,s.xy[0]);y0=Math.min(y0,s.xy[1]);y1=Math.max(y1,s.xy[1])}
- const span=Math.max(x1-x0,(y1-y0)*Math.max(1,W/H*.8),.35);return{tx:(x0+x1)/2,ty:(y0+y1)/2-span*.08,d:span*pad*(W<600?1.5:1.15)+.4,pitch:.98}}
+ const span=Math.max(x1-x0,(y1-y0)*Math.max(1,W/H*.8),.35);return{tx:(x0+x1)/2,ty:(y0+y1)/2-span*(pad>1.25?.3:.08),d:span*pad*(W<600?1.5:1.15)+.4,pitch:.98}}
 requestAnimationFrame(loop);
 // controls
 const mchips=document.getElementById('mchips'),slist=document.getElementById('slist');
@@ -693,7 +698,7 @@ mchips.innerHTML=`<button data-d="0">全部</button>`+DAYS.map(d=>`<button data-
 mchips.addEventListener('click',e=>{const b=e.target.closest('button');if(b)selectMapDay(+b.dataset.d,true)});
 function selectMapDay(d,fromChip){mapDay=d;sel=null;cap.classList.remove('show');stopPlay();for(const b of mchips.children)b.classList.toggle('on',+b.dataset.d===d);
  document.getElementById('play').disabled=!d;document.getElementById('play').style.opacity=d?1:.5;
- flyTo(fit(d?S.filter(s=>s.day===d&&s.kind!=='virt'):S.filter(s=>s.kind!=='virt'),d?1.45:1.25),1600);renderSlist();
+ flyTo(fit(d?S.filter(s=>s.day===d&&s.kind!=='virt'):S,d?1.45:1.3),1600);renderSlist();
  if(fromChip&&d){curDay=d;renderDay(true)}}
 function renderSlist(){if(!mapDay){slist.innerHTML=`<h3>七天的路線</h3><ol>${DAYS.map(d=>`<li><button data-day="${d.d}"><span class="num" style="background:${DAYCOL[d.d-1]}">${d.d}</span><span><b>${esc(d.title)}</b><br><span class="t">${d.date}（${d.wd}）· ${d.city}</span></span></button></li>`).join('')}</ol>`;return}
  const st=S.filter(s=>s.day===mapDay&&s.kind!=='virt');
@@ -800,6 +805,7 @@ const IC={
  hotel(g){g.fillStyle='#fff2f4';rrect(g,-13,-26,26,26,3);g.fill();g.fillStyle='#F7C3CF';g.fillRect(-13,-28,26,4);g.fillStyle='#cfe9f7';for(let r=0;r<3;r++)for(let c=0;c<3;c++)g.fillRect(-9+c*7,-21+r*6,4,3.5);g.fillStyle='#DD3F62';g.beginPath();g.moveTo(0,-31);g.bezierCurveTo(-5,-35,-3,-40,0,-37);g.bezierCurveTo(3,-40,5,-35,0,-31);g.fill()},
  mountain(g){g.fillStyle='#e7d6e6';g.beginPath();g.moveTo(-20,0);g.quadraticCurveTo(-6,-30,0,-32);g.quadraticCurveTo(6,-30,20,0);g.closePath();g.fill();g.fillStyle='#fff';g.beginPath();g.moveTo(-8.5,-19);g.quadraticCurveTo(-4,-30,0,-32);g.quadraticCurveTo(4,-30,8.5,-19);g.lineTo(4,-21);g.lineTo(0,-17);g.lineTo(-4,-21);g.closePath();g.fill();g.fillStyle='rgba(154,91,209,.12)';g.beginPath();g.moveTo(0,-32);g.quadraticCurveTo(6,-30,20,0);g.lineTo(4,0);g.closePath();g.fill()},
  musicbox(g){g.fillStyle='#c98b4f';rrect(g,-13,-14,26,14,2);g.fill();g.fillStyle='#e8b26a';g.fillRect(-13,-14,26,3);g.save();g.translate(-13,-14);g.rotate(-.5);g.fillStyle='#d99a5a';rrect(g,0,-12,26,12,2);g.fill();g.restore();g.fillStyle='#DD3F62';g.beginPath();g.arc(2,-20,3.2,0,Math.PI*2);g.fill();g.strokeStyle='#3B2A3A';g.lineWidth=1.4;g.beginPath();g.moveTo(8,-28);g.lineTo(8,-20);g.moveTo(14,-30);g.lineTo(14,-22);g.moveTo(8,-28);g.lineTo(14,-30);g.stroke();g.fillStyle='#3B2A3A';g.beginPath();g.ellipse(7,-20,2,1.5,0,0,Math.PI*2);g.ellipse(13,-22,2,1.5,0,0,Math.PI*2);g.fill()},
+ tw101(g){g.fillStyle='#7fc7a8';for(let i=0;i<6;i++){g.beginPath();g.moveTo(-6+i*.4,-6-i*6);g.lineTo(6-i*.4,-6-i*6);g.lineTo(4.5-i*.4,-12-i*6);g.lineTo(-4.5+i*.4,-12-i*6);g.closePath();g.fill()}g.fillRect(-5,-6,10,6);g.strokeStyle='#7fc7a8';g.lineWidth=1.6;g.beginPath();g.moveTo(0,-42);g.lineTo(0,-52);g.stroke();g.fillStyle='#DD3F62';g.beginPath();g.moveTo(0,-56);g.bezierCurveTo(-4,-60,-2,-64,0,-61);g.bezierCurveTo(2,-64,4,-60,0,-56);g.fill()},
  tree(g){g.fillStyle='#5e9c7f';g.beginPath();g.moveTo(0,-30);g.lineTo(-10,-12);g.lineTo(10,-12);g.fill();g.beginPath();g.moveTo(0,-22);g.lineTo(-12,-3);g.lineTo(12,-3);g.fill();g.fillStyle='#fff';g.beginPath();g.moveTo(0,-30);g.lineTo(-5,-21);g.quadraticCurveTo(0,-19,5,-21);g.fill();g.beginPath();g.moveTo(-8,-12);g.quadraticCurveTo(0,-9,8,-12);g.lineTo(6,-15);g.quadraticCurveTo(0,-12,-6,-15);g.fill();g.fillStyle='#8a5a44';g.fillRect(-2,-3,4,3)},
  fox(g){g.fillStyle='#f08a4b';g.beginPath();g.ellipse(8,-6,7,4,-.5,0,Math.PI*2);g.fill();g.fillStyle='#fff';g.beginPath();g.arc(13,-9,2.6,0,Math.PI*2);g.fill();g.fillStyle='#f08a4b';g.beginPath();g.ellipse(0,-8,6,8,0,0,Math.PI*2);g.fill();g.beginPath();g.arc(0,-19,6,0,Math.PI*2);g.fill();g.beginPath();g.moveTo(-6,-21);g.lineTo(-5,-29);g.lineTo(-1,-24);g.moveTo(6,-21);g.lineTo(5,-29);g.lineTo(1,-24);g.fill();
   g.fillStyle='#fff';g.beginPath();g.ellipse(0,-16,4,2.6,0,0,Math.PI*2);g.ellipse(0,-6,3.4,5,0,0,Math.PI*2);g.fill();g.fillStyle='#3B2A3A';g.beginPath();g.arc(-2.4,-20,1,0,Math.PI*2);g.arc(2.4,-20,1,0,Math.PI*2);g.arc(0,-17,1,0,Math.PI*2);g.fill()},
@@ -817,12 +823,13 @@ const DECO_LIST=uniqDeco();
 function drawIcon(name,x,y,sc){const f=IC[name];if(!f)return;const g=ctx;g.save();g.translate(x,y);g.scale(sc,sc);g.beginPath();g.ellipse(0,0,11,3,0,0,Math.PI*2);g.fillStyle='rgba(40,30,60,.16)';g.fill();f(g);g.restore()}
 function drawDecor(){const ex=exag(),items=[];
  if(cam.d<=30)for(const o of DECO_LIST){const p=proj(o.s.xy[0],o.s.xy[1],Math.max(hgt(o.s.xy[0],o.s.xy[1]),.012)*ex);if(!p)continue;items.push({p,ic:o.ic,sc:(W<600?.85:1.05)*(cam.d<6?1.15:.9),dx:30})}
+ {const t=twP(121.56,25.03),q=P(t[0],t[1]),p=proj(q[0],q[1],.02);if(p)items.push({p,ic:['tw101'],sc:W<600?.8:.95,dx:0})}
  items.sort((a,b)=>b.p[2]-a.p[2]);
  for(const it of items){it.ic.forEach((n,i)=>drawIcon(n,it.p[0]+it.dx+i*30*it.sc,it.p[1]+(it.dx?-2:0),it.sc))}}
 
 /* ---------- boot ---------- */
 renderAll();selectMapDay(0);
-anim=null;Object.assign(cam,fit(S.filter(s=>s.kind!=='virt'),1.25));
+anim=null;Object.assign(cam,fit(S,1.3));
 startDb();
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});
 }
