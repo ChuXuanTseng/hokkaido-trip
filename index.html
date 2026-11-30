@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#F7C3CF">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="雪國旅行">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" href="icons/icon-192.png">
+<title>我們的北海道雪國旅行</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Huninn&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 溫柔、可愛、兩個人一起翻的雪國繪本手帳
+   IDEA: 一本會動的雪地旅行手帳：封面倒數、立體雪島地圖、每天一頁
+   PICTURE: 自繪 3D 雪白北海道，粉色路線像毛線一樣串起每個景點
+   COLOUR and TYPE: 草莓粉為主、雪白底、冰藍海、莓紅點綴；Huninn 圓體標題 + Noto Sans TC 內文
+   LAYOUT: 封面倒數 → 地圖（全寬主角）→ 每日行程頁 → 共享注意事項 → 清單 → 冬季天氣 */
+:root{color-scheme:light dark;
+--bg:light-dark(#FFF9F7,#1C1521);--ink:light-dark(#3B2A3A,#F7EBF1);--muted:light-dark(#806b7d,#bfa9ba);
+--card:light-dark(#FFFFFF,#271D2D);--line:light-dark(#F2DDE3,#3E2E44);--pink:light-dark(#F7C3CF,#5A3048);
+--pinkS:light-dark(#FCE4EA,#33222F);--berry:light-dark(#DD3F62,#FF7C98);--ice:light-dark(#D8EDF7,#1F3147);--mint:light-dark(#DDF2EA,#1E3530)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+h1,h2,h3,.r{font-family:"Huninn","Noto Sans TC",sans-serif;font-weight:400}
+h1{font-size:clamp(34px,6vw,52px);line-height:1.08;margin:0;text-wrap:balance}
+h2{font-size:clamp(28px,4vw,38px);line-height:1.1;margin:0 0 6px;text-wrap:balance}
+h3{font-size:21px;margin:0}
+p{margin:.4em 0}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{color:var(--muted);max-width:62ch}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--berry);outline-offset:2px}
+.btn{min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--line);background:var(--card);display:inline-flex;align-items:center;gap:8px}
+.btn.on{background:var(--berry);border-color:var(--berry);color:#fff}
+.btn.p{background:var(--berry);border-color:var(--berry);color:#fff}
+/* nav */
+nav{position:sticky;top:0;padding-top:env(safe-area-inset-top);z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:6px;padding:8px max(5vw,16px);flex-wrap:wrap}
+nav .logo{font-family:Huninn,sans-serif;font-size:19px;margin-right:auto;display:flex;align-items:center;gap:8px}
+nav a{color:inherit;text-decoration:none;padding:8px 12px;border-radius:999px;font-size:15px}
+nav a:hover{background:var(--pinkS)}
+.sync{font-size:13px;padding:6px 12px;border-radius:999px;background:var(--pinkS);color:var(--muted);white-space:nowrap}
+.sync.ok{background:var(--mint);color:light-dark(#21684f,#9fe3c5)}
+@media(max-width:700px){nav .links{display:none}}
+/* hero */
+.hero{background:var(--pink);position:relative;overflow:hidden;padding-bottom:0}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:end}
+.hero .txt{padding-bottom:clamp(28px,4vw,56px)}
+.kicker{font-size:15px;color:light-dark(#8a4a5c,#f3c2d0);margin-bottom:10px}
+.cd{display:flex;gap:10px;margin:22px 0 16px;flex-wrap:wrap}
+.cd div{background:var(--card);border-radius:22px;padding:10px 14px 8px;min-width:78px;text-align:center;box-shadow:0 6px 0 light-dark(#eaa9b9,#3d2232)}
+.cd b{display:block;font:400 clamp(30px,5vw,44px)/1 Huninn,sans-serif;color:var(--berry);font-variant-numeric:tabular-nums}
+.cd span{font-size:13px;color:var(--muted)}
+.route{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:15px}
+.route span{background:var(--card);padding:6px 12px;border-radius:999px}
+.route i{font-style:normal;color:var(--berry)}
+.scene{width:100%;height:auto;display:block;align-self:end}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.scene{max-width:460px;margin:0 auto}}
+/* map */
+.mapband{background:var(--ice)}
+.maphead{display:flex;flex-wrap:wrap;align-items:end;gap:14px;justify-content:space-between;margin-bottom:16px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips button{min-height:44px;padding:0 14px;border-radius:999px;border:2px solid transparent;background:var(--card);font-size:15px}
+.chips button.on{background:var(--berry);color:#fff}
+.mapgrid{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:16px}
+@media(max-width:900px){.mapgrid{grid-template-columns:1fr}}
+.mapbox{position:relative;height:min(68vh,620px);min-height:380px;border-radius:28px;overflow:hidden;background:linear-gradient(#f9dde5,#e6f1f8 55%);box-shadow:0 10px 0 light-dark(#b9d9ea,#152335)}
+.mapbox.night{background:linear-gradient(#10142c,#3b2f5e 60%)}
+#gl{pointer-events:none}
+.cap a{font-size:14px;color:var(--berry)}
+.mapbox canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+.mapbox canvas:active{cursor:grabbing}
+.mtools{position:absolute;right:12px;top:12px;display:flex;flex-direction:column;gap:8px}
+.mtools button{width:44px;height:44px;border-radius:50%;border:0;background:var(--card);font-size:20px;box-shadow:0 3px 0 rgba(0,0,0,.12)}
+.mbar{position:absolute;left:12px;bottom:12px;right:12px;display:flex;gap:8px;flex-wrap:wrap;pointer-events:none}
+.mbar>*{pointer-events:auto}
+.cap{position:absolute;left:12px;top:12px;max-width:min(320px,70%);background:var(--card);border-radius:18px;padding:10px 14px;box-shadow:0 4px 0 rgba(0,0,0,.1);display:none}
+.cap.show{display:block}
+.cap small{color:var(--berry);font-size:13px}
+.cap b{display:block;font:400 19px/1.25 Huninn,sans-serif}
+.cap p{font-size:14px;color:var(--muted);margin:2px 0 0}
+.maphint{font-size:13px;color:var(--muted);margin-top:10px}
+.slist{background:var(--card);border-radius:24px;padding:16px;max-height:min(68vh,620px);overflow:auto}
+.slist h3{margin-bottom:8px}
+.slist ol{list-style:none;margin:0;padding:0}
+.slist li button{width:100%;text-align:left;display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:start;padding:9px 8px;border:0;background:none;border-radius:14px}
+.slist li button:hover,.slist li button.on{background:var(--pinkS)}
+.num{width:28px;height:28px;border-radius:50%;background:var(--berry);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:700}
+.num.h{background:light-dark(#9a5bd1,#c49aef)}
+.slist .t{font-size:13px;color:var(--muted);white-space:nowrap}
+.slist .leg{font-size:13px;color:var(--muted);padding:0 0 0 48px;margin:-2px 0 2px}
+/* days */
+.tabs{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 12px}
+.tabs button{flex:none;scroll-snap-align:start;min-height:64px;min-width:88px;border-radius:20px;border:2px solid var(--line);background:var(--card);padding:6px 12px;text-align:center}
+.tabs button b{display:block;font:400 19px/1.1 Huninn,sans-serif}
+.tabs button span{font-size:13px;color:var(--muted)}
+.tabs button.on{background:var(--berry);border-color:var(--berry);color:#fff}
+.tabs button.on span{color:#ffe3ea}
+.daygrid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px;margin-top:8px}
+@media(max-width:900px){.daygrid{grid-template-columns:1fr}}
+.card{background:var(--card);border-radius:26px;padding:clamp(16px,2.4vw,26px);border:1px solid var(--line)}
+.dtitle{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;margin-bottom:14px}
+.dtitle .r{font-size:15px;color:var(--berry)}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:62px 1fr 44px;gap:10px;padding:12px 0;border-top:1px dashed var(--line);align-items:start}
+.tl li:first-child{border-top:0}
+.tl .tm{font:400 20px/1.2 Huninn,sans-serif;color:var(--berry);white-space:nowrap}
+.tl .nm{font-weight:700}
+.tl .nt{font-size:14px;color:var(--muted)}
+.tl .gm{font-size:13px;color:var(--berry);display:inline-block;margin-top:2px}
+.tl .mv{font-size:13px;margin-top:4px;display:inline-block;background:var(--ice);padding:2px 10px;border-radius:999px}
+.tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:999px;background:var(--pinkS);color:var(--berry);margin-left:6px;vertical-align:2px;font-weight:400}
+.tag.w{background:var(--mint);color:light-dark(#21684f,#9fe3c5)}
+.chk{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:none;display:grid;place-items:center}
+.chk svg{width:20px;height:20px;opacity:.25}
+.chk.on{background:var(--berry);border-color:var(--berry)}
+.chk.on svg{opacity:1;stroke:#fff}
+.tl li.done .nm{text-decoration:line-through;text-decoration-color:var(--berry)}
+.side>*+*{margin-top:16px}
+.wx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center}
+.wx div{background:var(--ice);border-radius:18px;padding:10px 4px}
+.wx b{display:block;font:400 22px/1.1 Huninn,sans-serif;white-space:nowrap}
+.wx span{font-size:12px;color:var(--muted)}
+.why li,.bk li{margin:6px 0}
+.why,.bk{padding-left:20px;margin:8px 0 0}
+textarea{width:100%;min-height:96px;border-radius:16px;border:2px solid var(--line);background:var(--bg);padding:10px 12px;font-size:16px;resize:vertical}
+.small{font-size:13px;color:var(--muted)}
+/* notes & lists */
+.nband{background:var(--pinkS)}
+.ngrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:14px;margin-top:18px}
+.note{background:var(--card);border-radius:22px;padding:14px 14px 10px;border:1px solid var(--line);display:flex;flex-direction:column;gap:6px}
+.note.done{opacity:.72}
+.note .top{display:flex;gap:8px;align-items:center;justify-content:space-between}
+.cat{font-size:13px;padding:2px 10px;border-radius:999px;background:var(--ice)}
+.st{font-size:13px;border:0;border-radius:999px;padding:0 12px;min-height:34px;background:var(--pinkS);color:var(--berry)}
+.note.done .st{background:var(--mint);color:light-dark(#21684f,#9fe3c5)}
+.note .tx{white-space:pre-wrap;overflow-wrap:anywhere}
+.note .ft{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--muted)}
+.ib{border:0;background:none;min-width:44px;min-height:36px;border-radius:12px;color:var(--muted);font-size:13px}
+.ib:hover{background:var(--pinkS);color:var(--ink)}
+.add{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.add input,.add select{min-height:44px;border-radius:999px;border:2px solid var(--line);background:var(--card);padding:0 16px;font-size:16px}
+.add input{flex:1 1 220px}
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
+.filters button{min-height:38px;padding:0 14px;border-radius:999px;border:0;background:var(--card);font-size:14px}
+.filters button.on{background:var(--ink);color:var(--bg)}
+.lgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:18px}
+@media(max-width:760px){.lgrid{grid-template-columns:1fr}}
+.prog{height:14px;border-radius:999px;background:var(--pinkS);overflow:hidden;margin:6px 0 12px}
+.prog i{display:block;height:100%;background:var(--berry);border-radius:999px;transition:width .4s}
+.cl{list-style:none;margin:0;padding:0}
+.cl li{display:flex;align-items:center;gap:8px;border-top:1px dashed var(--line);padding:4px 0}
+.cl li:first-child{border-top:0}
+.cl label{flex:1;display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}
+.cl input[type=checkbox]{width:22px;height:22px;accent-color:var(--berry);flex:none}
+.cl li.done label span{text-decoration:line-through;color:var(--muted)}
+.empty{color:var(--muted);font-size:14px;padding:12px 0}
+.me{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px;font-size:14px;color:var(--muted)}
+.me input{min-height:40px;border-radius:999px;border:2px solid var(--line);background:var(--card);padding:0 14px;width:150px;font-size:16px}
+/* weather */
+.dl{margin-top:16px}
+.dl .row{display:grid;grid-template-columns:76px minmax(0,1fr) 116px;gap:10px;align-items:center;margin:8px 0;font-size:14px}
+.dl .bar{position:relative;height:26px;border-radius:999px;background:light-dark(#3c3350,#0f0c18)}
+.dl .bar i{position:absolute;top:0;bottom:0;border-radius:999px;background:linear-gradient(90deg,#ffd6a5,#fff1c9 30%,#fff1c9 70%,#ffc3a6)}
+.dl .bar u{position:absolute;top:-3px;bottom:-3px;width:4px;border-radius:4px;background:var(--berry);text-decoration:none}
+.dl .ax{display:grid;grid-template-columns:76px minmax(0,1fr) 116px;gap:10px;font-size:12px;color:var(--muted)}
+.dl .ax div{display:flex;justify-content:space-between}
+@media(max-width:600px){.dl .row,.dl .ax{grid-template-columns:52px minmax(0,1fr) 84px}.dl .row{font-size:13px}}
+.tips{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:14px;margin-top:20px}
+.tips .card h3{font-size:19px;margin-bottom:4px}
+footer{background:var(--pink);text-align:center;padding-bottom:calc(env(safe-area-inset-bottom) + 28px)}
+.modal{position:fixed;inset:0;z-index:50;background:rgba(40,25,45,.45);display:grid;place-items:center;padding:20px}.modal[hidden]{display:none}
+.modal form{background:var(--card);border-radius:24px;padding:22px;width:min(360px,100%);display:grid;gap:10px}
+.modal input{min-height:46px;border-radius:14px;border:2px solid var(--line);background:var(--bg);padding:0 14px;font-size:16px}
+.modal .row{display:flex;gap:8px;justify-content:flex-end}
+#authb{border:0;cursor:pointer}
+footer p{color:light-dark(#7b4456,#f1c4d1)}
+.src{font-size:13px;color:var(--muted);margin-top:14px}
+.src a{color:inherit}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.prog i{transition:none}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <div class="logo"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M13 22s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 21 11c0 6-8 11-8 11z" fill="#DD3F62"/></svg>雪國小旅行</div>
+  <div class="links"><a href="#map">路線圖</a><a href="#days">每日行程</a><a href="#notes">注意事項</a><a href="#lists">清單</a><a href="#weather">冬季天氣</a></div>
+  <span class="sync" id="sync">連線中…</span><button class="sync" id="authb" hidden>登入編輯</button>
+</div></nav>
+
+<header class="band hero" id="top"><div class="wrap">
+  <div class="txt">
+    <div class="kicker">2027 年 2 月 17 日 — 2 月 23 日 · 7 天 6 夜</div>
+    <h1>和你一起，<br>走進北海道的雪裡</h1>
+    <div class="cd" id="cd" aria-live="polite"></div>
+    <div class="route"><span>函館 3 晚</span><i>›</i><span>登別溫泉 1 晚</span><i>›</i><span>札幌 2 晚</span></div>
+  </div>
+  <svg class="scene" viewBox="0 0 560 380" role="img" aria-label="雪地上兩個手牽手的小雪人，後面是紅屋頂小屋和雪山">
+    <defs>
+      <linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBD6DF"/><stop offset="1" stop-color="#FFF4F6"/></linearGradient>
+      <radialGradient id="sb" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#E9EEF7"/></radialGradient>
+    </defs>
+    <path d="M0 380V190q70-70 150-20t150-40 150 10 110-20V380z" fill="#F3E2EA"/>
+    <path d="M60 230l90-120 90 120z" fill="#E7D0DD"/><path d="M118 152l32-42 32 42-16 10-16-12-16 12z" fill="#fff"/>
+    <path d="M300 220l110-150 110 150z" fill="#E2C6D5"/><path d="M372 122l38-52 38 52-19 12-19-14-19 14z" fill="#fff"/>
+    <g transform="translate(400 232)">
+      <rect x="0" y="24" width="96" height="62" rx="6" fill="#FFF7EE"/><path d="M-12 30L48-10l60 40z" fill="#DD3F62"/><path d="M-12 30L48-10l60 40-8 4-52-34-52 34z" fill="#fff" opacity=".9"/>
+      <rect x="18" y="44" width="22" height="20" rx="4" fill="#FFD98A"/><rect x="58" y="50" width="20" height="36" rx="4" fill="#B65A6E"/>
+    </g>
+    <path d="M0 380V292q140-40 280-10t280-12V380z" fill="url(#sb)"/>
+    <ellipse cx="236" cy="352" rx="120" ry="12" fill="#D8DEEC"/>
+    <g>
+      <circle cx="190" cy="304" r="48" fill="url(#sb)"/><circle cx="190" cy="232" r="34" fill="url(#sb)"/>
+      <path d="M160 254q30 16 60 0l-4 14q-26 10-52 0z" fill="#DD3F62"/><path d="M210 258l14 30-12 2z" fill="#DD3F62"/>
+      <circle cx="180" cy="226" r="3.4" fill="#3B2A3A"/><circle cx="201" cy="226" r="3.4" fill="#3B2A3A"/>
+      <path d="M186 236l12 4-12 3z" fill="#F59A5B"/><circle cx="172" cy="238" r="5" fill="#F7A9BA" opacity=".8"/><circle cx="209" cy="238" r="5" fill="#F7A9BA" opacity=".8"/>
+      <path d="M162 210q28-30 56 0z" fill="#7BA7D9"/><circle cx="190" cy="196" r="7" fill="#fff"/>
+    </g>
+    <g>
+      <circle cx="300" cy="312" r="42" fill="url(#sb)"/><circle cx="300" cy="248" r="30" fill="url(#sb)"/>
+      <path d="M274 268q26 14 52 0l-4 12q-22 9-44 0z" fill="#9A5BD1"/>
+      <circle cx="291" cy="243" r="3.2" fill="#3B2A3A"/><circle cx="309" cy="243" r="3.2" fill="#3B2A3A"/>
+      <path d="M296 252l11 3-11 3z" fill="#F59A5B"/><circle cx="283" cy="254" r="4.6" fill="#F7A9BA" opacity=".8"/><circle cx="317" cy="254" r="4.6" fill="#F7A9BA" opacity=".8"/>
+      <path d="M272 230q28-30 56 0z" fill="#F7C3CF"/><circle cx="300" cy="215" r="6.5" fill="#fff"/>
+    </g>
+    <path d="M232 300q20-10 34 0" stroke="#8A5A44" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <path d="M249 282s-12-7-12-15a6.5 6.5 0 0 1 12-3.4A6.5 6.5 0 0 1 261 267c0 8-12 15-12 15z" fill="#DD3F62"/>
+    <g fill="#fff" id="flakes"></g>
+  </svg>
+</div></header>
+
+<section class="band mapband" id="map"><div class="wrap">
+  <div class="maphead">
+    <div><h2>雪島上的路線圖</h2><p class="lead">拖曳旋轉、滾輪或雙指縮放，點景點會飛過去。按「播放」就照順序一站一站飛。</p></div>
+    <div class="chips" id="mchips"></div>
+  </div>
+  <div class="mapgrid">
+    <div class="mapbox" id="mapbox">
+      <canvas id="gl" aria-hidden="true"></canvas><canvas id="cv" aria-label="北海道 3D 路線圖"></canvas>
+      <div class="cap" id="cap"></div>
+      <div class="mtools">
+        <button id="zin" aria-label="放大">+</button><button id="zout" aria-label="縮小">−</button><button id="zfit" aria-label="回到整天視角">⤢</button>
+      </div>
+      <div class="mbar"><button class="btn p" id="play">▶ 播放這一天</button><button class="btn" id="night">夜晚模式</button></div>
+    </div>
+    <aside class="slist" id="slist"></aside>
+  </div>
+  <p class="maphint">立體地形為示意：海岸線、山形與距離是概略，不能取代導航。要看真實街道請點景點的「Google 地圖」。</p>
+</div></section>
+
+<section class="band" id="days"><div class="wrap">
+  <h2>每天一頁的行程</h2>
+  <p class="lead">依二月北海道的日照（約 6:25 日出、17:15 日落）與低溫重排了時段：坡道與戶外放在中午前後，夜景抓在日落前上山，傍晚改去五稜郭看點燈；原本要走 15 分以上的路段改搭計程車。標著「天氣優化」的是這次調整過的地方。</p>
+  <div class="tabs" id="tabs" role="tablist"></div>
+  <div id="dayview"></div>
+</div></section>
+
+<section class="band nband" id="notes"><div class="wrap">
+  <h2>我們的注意事項</h2>
+  <p class="lead">兩個人都能新增、修改、打勾確認，會即時同步到對方的手機。沒登入也看得到，修改要先登入。</p>
+  <div class="me">我是 <input id="who" maxlength="12" placeholder="輸入暱稱"> <span>（記在這台裝置，用來標示是誰寫的）</span></div>
+  <div class="filters" id="nfilt"></div>
+  <div class="ngrid" id="ngrid"></div>
+  <form class="add" id="nadd">
+    <select id="ncat" aria-label="分類"></select>
+    <input id="ntext" maxlength="300" placeholder="新增一則注意事項…" aria-label="注意事項內容">
+    <button class="btn p" type="submit">新增</button>
+  </form>
+</div></section>
+
+<section class="band" id="lists"><div class="wrap">
+  <h2>出發前清單</h2>
+  <p class="lead">一起打勾，進度兩邊都看得到。</p>
+  <div class="lgrid">
+    <div class="card"><h3>出發前待辦</h3><div class="prog"><i id="ptodo"></i></div><ul class="cl" id="ltodo"></ul>
+      <form class="add" data-kind="todo"><input maxlength="120" placeholder="新增待辦…" aria-label="新增待辦"><button class="btn p" type="submit">加入</button></form></div>
+    <div class="card"><h3>雪國行李</h3><div class="prog"><i id="ppack"></i></div><ul class="cl" id="lpack"></ul>
+      <form class="add" data-kind="pack"><input maxlength="120" placeholder="新增行李…" aria-label="新增行李"><button class="btn p" type="submit">加入</button></form></div>
+  </div>
+</div></section>
+
+<section class="band mapband" id="weather"><div class="wrap">
+  <h2>二月的北海道，天黑得很早</h2>
+  <p class="lead">白天只有大約 10 小時 50 分。粉紅短線是每天最重要的戶外時刻，都排在天黑前或剛好在日落時。</p>
+  <div class="card dl" id="dl"></div>
+  <div class="tips">
+    <div class="card"><h3>氣溫</h3><p>函館二月平均約 1.8°C／−5.7°C，札幌約 0.4°C／−6.2°C。這是歷年平均，不是當天預報；出發前一週再看預報。</p></div>
+    <div class="card"><h3>傍晚會再結冰</h3><p>白天稍微融化的雪，日落後會凍成冰。元町坡道、地獄谷步道都排在 15:30 前走完。</p></div>
+    <div class="card"><h3>穿搭三層</h3><p>發熱衣＋保暖中層＋防風防水外套。室內暖氣很強，外套要好穿脫；鞋子一定要防滑防水。</p></div>
+    <div class="card"><h3>函館山看風</h3><p>強風時纜車會停駛，冬季登山道路封閉。Day 2 上不去就改 Day 3 晚上補看。</p></div>
+  </div>
+  <p class="src">日照時刻參考：<a href="https://www.surf-life.blue/sunrisesunset/北海道/函館市/201602/">函館日出日落表（同曆年份）</a>、<a href="https://eco.mtk.nao.ac.jp/koyomi/dni/2027/s0002.html">國立天文台 札幌 2027/2</a>；點燈：<a href="https://weathernews.jp/illumi/spot/1002016/?fm=pref">五稜星の夢 2026/12/1–2027/2/28</a>；<a href="https://www.tv-tower.co.jp/">札幌電視塔</a>。</p>
+</div></section>
+
+<div class="modal" id="login" hidden><form id="lf"><h3>登入後就能編輯</h3><p class="small">用建立好的 Email 和密碼登入，登入後會一直保持。</p>
+<input type="email" id="le" autocomplete="username" placeholder="Email" required><input type="password" id="lp" autocomplete="current-password" placeholder="密碼" required>
+<p class="small" id="lmsg" role="alert"></p><div class="row"><button type="button" class="btn" id="lc">取消</button><button class="btn p" type="submit">登入</button></div></form></div>
+<footer class="band"><div class="wrap">
+  <h2>雪會一直下，我們慢慢走</h2>
+  <p>時刻與營業時間都要出發前再確認一次喔。</p>
+  <p><a href="#top" style="color:inherit">回到最上面</a></p>
+</div></footer>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>window.FB_CONFIG={apiKey:"AIzaSyDBq_xQYoUGlnC7JTCxM_I9v7K95wq1Zvs",authDomain:"hokkaido-trip-2027-816b1.firebaseapp.com",projectId:"hokkaido-trip-2027-816b1",storageBucket:"hokkaido-trip-2027-816b1.firebasestorage.app",messagingSenderId:"689433096326",appId:"1:689433096326:web:28ebaa8fdee22b6ea5e107"};</script>
+<script>
+{
+/* ---------- data ---------- */
+const LAT0=42.5,LON0=141,KX=111.32*Math.cos(LAT0*Math.PI/180),KY=110.57;
+const P=(lon,lat)=>[(lon-LON0)*KX,(lat-LAT0)*KY];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const MODES={walk:'步行',bus:'巴士',tram:'市電',train:'JR',rope:'纜車',fly:'飛機',sub:'地鐵',under:'地下街',taxi:'計程車'};
+const DAYCOL=['#DD3F62','#F08A4B','#3FA7A0','#9A5BD1','#2F7FD1','#E2A42B','#D2508F'];
+// stop: [id,day,time,name,lon,lat,kind,modeToHere,legNote,note,alt,tag]
+const S=[
+ ['tpe',1,'',"台灣桃園",138.3,40.45,'virt','','',''],
+ ['hkd',1,'16:30','函館機場',140.8219,41.7700,'transit','fly','航班 JX860（待電子機票確認）','入境、領行李後搭機場巴士'],
+ ['hst',1,'17:40','函館站',140.7266,41.7738,'transit','bus','機場巴士約 20 分','站前就是飯店方向'],
+ ['ctm',1,'18:00','Century Marina Hakodate',140.7247,41.7718,'hotel','walk','拖行李 10–15 分','入住、附近晚餐，今晚不排散步',0,'w'],
+ ['ctm2',2,'10:00','從飯店出發',140.7247,41.7718,'hotel','','','早上路面最滑，晚一點出門'],
+ ['mjk',2,'10:15','函館明治館',140.7205,41.7686,'spot','taxi','計程車約 5 分','室內，先暖身'],
+ ['knm',2,'10:45','金森紅磚倉庫・午餐',140.7178,41.7666,'food','walk','3–8 分','購物＋午餐，躲最冷的上午'],
+ ['hmz',2,'13:15','八幡坂上方',140.7128,41.7638,'spot','taxi','計程車約 5 分，省掉上坡','中午光線最好，拍海港雪景；之後一路下坡走',0,'w'],
+ ['mtm',2,'13:45','元町教會群・咖啡',140.7110,41.7621,'spot','walk','5–10 分','中途進咖啡店取暖'],
+ ['rpw',2,'15:45','函館山纜車山麓站',140.7140,41.7600,'transit','walk','10–15 分','提早排隊'],
+ ['mth',2,'16:15','函館山山頂',140.7046,41.7590,'spot','rope','纜車約 3 分','白天雪景→17:13 日落→藍調夜景一次看完',.334,'w'],
+ ['jjg',2,'18:15','十字街・晚餐',140.7183,41.7635,'food','taxi','纜車下山後計程車約 3 分','吃完搭市電回函館站前'],
+ ['ctm3',2,'20:00','回飯店',140.7247,41.7718,'hotel','tram','市電約 5 分',''],
+ ['asi',3,'08:30','函館朝市早餐',140.7262,41.7728,'food','walk','3–7 分','早餐吃海鮮丼，早上人少'],
+ ['ctm4',3,'10:30','回飯店休息',140.7247,41.7718,'hotel','walk','3–7 分','中午補眠，晚上才有體力',0,'w'],
+ ['gtw',3,'16:15','五稜郭塔展望台',140.7539,41.7946,'spot','bus','5 系統巴士（班次待確認）','17:15 日落後從上面看星形點燈；塔 18:00 關',0,'w'],
+ ['gpk',3,'17:55','五稜郭・五稜星の夢',140.7575,41.7972,'spot','walk','1–3 分','點燈到 19:00，護城河外短走 15 分就好',0,'w'],
+ ['gdn',3,'18:20','五稜郭周邊晚餐',140.7525,41.7896,'food','walk','10 分',''],
+ ['ctm5',3,'19:30','回飯店',140.7247,41.7718,'hotel','tram','市電約 16 分','Day 2 沒看到夜景：改搭到十字街上山（上行末班 20:30）'],
+ ['ctm6',4,'09:30','退房',140.7247,41.7718,'hotel','','',''],
+ ['hst2',4,'10:45','函館站・北斗 9 號',140.7266,41.7738,'transit','walk','拖行李 10–15 分','備選北斗 7 號 10:05；全車指定席'],
+ ['nst',4,'13:20','登別站',141.1066,42.4528,'transit','train','約 2 小時 35 分','轉道南巴士往溫泉（班次待配對）'],
+ ['tkm',4,'14:00','第一瀧本館',141.1480,42.4973,'hotel','bus','巴士約 15 分＋步行 5 分','先寄放行李、輕裝出門'],
+ ['jgk',4,'14:30','地獄谷短遊',141.1505,42.4985,'spot','walk','雪地 10–15 分','冷空氣裡蒸氣更明顯；15:30 前回飯店',0,'w'],
+ ['tkm2',4,'15:30','回飯店休息・晚餐',141.1480,42.4973,'hotel','walk','10–15 分','晚餐方案與可用泡湯設施待確認'],
+ ['tkm3',5,'09:10','第一滝本前站牌',141.1478,42.4968,'transit','','','09:24 高速おんせん号（完全預約制）'],
+ ['k23',5,'11:15','札幌 北2西3',141.3518,43.0646,'transit','bus','約 1 小時 51 分，雪天可能延誤','下午不排需要準時的行程；下車後叫計程車',0,'w'],
+ ['mgw',5,'11:40','三井花園飯店 札幌 West',141.3492,43.0674,'hotel','taxi','計程車約 5 分（帶行李）','先寄放行李'],
+ ['sst',5,'12:00','札幌站商圈・午餐購物',141.3508,43.0686,'food','walk','4–5 分','整個下午都在室內與地下街'],
+ ['mgw2',5,'18:30','回飯店',141.3492,43.0674,'hotel','walk','4–5 分',''],
+ ['mgw3',6,'10:00','從飯店出發',141.3492,43.0674,'hotel','','',''],
+ ['odr',6,'10:40','大通公園東段',141.3545,43.0605,'spot','taxi','計程車約 5–10 分','上午光線拍雪景；風雪大就直接進地下街',0,'w'],
+ ['lnc',6,'12:00','午餐',141.3540,43.0594,'food','walk','5 分',''],
+ ['plt',6,'13:00','Pole Town 地下街',141.3535,43.0580,'spot','under','地下 5 分',''],
+ ['tnk',6,'13:30','狸小路 2–6 丁目',141.3525,43.0574,'spot','walk','3 分','有拱廊，下雪也能逛'],
+ ['tvt',6,'16:30','札幌電視塔',141.3564,43.0611,'spot','taxi','計程車約 5 分','17:14 日落＋夜景；營業到 22:00',0,'w'],
+ ['ssk',6,'18:00','薄野晚餐',141.3532,43.0555,'food','taxi','計程車約 5 分',''],
+ ['mgw4',6,'20:00','回飯店',141.3492,43.0674,'hotel','sub','南北線 すすきの→さっぽろ',''],
+ ['mgw5',7,'10:00','退房',141.3492,43.0674,'hotel','','',''],
+ ['sst2',7,'10:30','札幌站・JR 快速 Airport',141.3508,43.0686,'transit','walk','4–5 分','下雪時列車可能延誤，提早出門'],
+ ['cts',7,'11:30','新千歲機場 國際線',141.6810,42.7875,'transit','train','約 40 分','報到；起飛 15:20（待核對）'],
+ ['tpe2',7,'15:20','回台灣',139.2,40.35,'virt','fly','',''],
+].map(a=>({id:a[0],day:a[1],t:a[2],name:a[3],lon:a[4],lat:a[5],kind:a[6],mode:a[7],leg:a[8],note:a[9],alt:a[10]||0,w:a[11]==='w',xy:P(a[4],a[5])}));
+const DAYS=[
+ {d:1,date:'2/17',wd:'三',title:'抵達函館',city:'函館',sun:['6:29','17:12'],tp:[1.8,-5.7],
+  why:['16:30 落地時太陽已經快下山（約 17:12），天黑後很快變冷，今天只在車站與飯店周邊活動。'],
+  bk:['航班延誤：晚餐改在飯店或函館站內解決。']},
+ {d:2,date:'2/18',wd:'四',title:'港灣・元町・函館山',city:'函館',sun:['6:28','17:13'],tp:[1.8,-5.7],
+  why:['10:00 才出門：清晨路面結冰最滑，先逛室內的明治館、金森倉庫。','飯店到明治館、纜車下山到十字街都改搭計程車。金森倉庫到八幡坂上方的上坡也搭車，省掉 20–30 分雪地爬坡；之後元町一路往下走，排在 13:00–15:30，光線最好，也在傍晚再結冰之前。','16:15 上山：日落約 17:13，可以連看白天雪景、夕陽、藍調時刻和夜景，不用在山頂吹太久的風。'],
+  bk:['山頂雲霧厚或纜車停駛 → 夜景改到 Day 3 晚上（五稜郭之後去十字街上山）。','坡道結冰嚴重 → 縮短元町散步，不硬走。','冬季登山道路封閉，不把登山巴士當備案。']},
+ {d:3,date:'2/19',wd:'五',title:'朝市・五稜郭星形點燈',city:'函館',sun:['6:26','17:15'],tp:[1.8,-5.7],
+  why:['五稜郭從中午改到傍晚：「五稜星の夢」點燈期間是 2026/12/1–2027/2/28，日落點燈到 19:00。','點燈期間五稜郭塔只開到 18:00，16:15 上塔，剛好看到日落前後星形慢慢亮起來。','中午回飯店休息，把體力留給晚上。'],
+  bk:['5 系統巴士班次不合 → 從飯店直接搭計程車到五稜郭塔前（約 4 公里），不搭市電再走 15–25 分雪地。','雪很大 → 只上展望台，不下去護城河散步。','若 Day 2 沒看到夜景 → 19:00 搭市電到十字街，上行末班約 20:30。']},
+ {d:4,date:'2/20',wd:'六',title:'搭北斗到登別溫泉',city:'登別',sun:['6:25','17:14'],tp:null,
+  why:['地獄谷排在 14:30–15:30，是當天最後一段明亮又相對不冷的時間；15:30 前回飯店，避開傍晚結冰。'],
+  bk:['火車或巴士延誤、天氣差 → 取消地獄谷，直接在飯店休息。','不延伸大湯沼、天然足湯或森林步道。']},
+ {d:5,date:'2/21',wd:'日',title:'登別 → 札幌站商圈',city:'札幌',sun:['6:25','17:13'],tp:[0.4,-6.2],
+  why:['雪天巴士可能誤點，下午只排札幌站周邊的百貨與地下街，不排需要準時的行程。'],
+  bk:['前一天跟櫃台確認站牌位置，09:10 到站牌等。','還沒到入住時間就先寄放行李，不假設能提早入住。']},
+ {d:6,date:'2/22',wd:'一',title:'大通・狸小路・電視塔夜景',city:'札幌',sun:['6:23','17:14'],tp:[0.4,-6.2],
+  why:['大通公園雪景改在上午拍，光線好、人也少。','電視塔從中午改到 16:30：日落約 17:14，一次看夕陽和札幌夜景（營業 9:00–22:00）。','步行 15 分以上的路段改搭計程車（飯店→大通、狸小路→電視塔、電視塔→薄野）；其他短程走地下街與有拱廊的狸小路。'],
+  bk:['風雪大 → 大通只在地下街出口拍一張，直接進 Aurora Town。','飯店到地下街之間仍有地面路段，走慢一點。']},
+ {d:7,date:'2/23',wd:'二',title:'札幌 → 新千歲 → 回家',city:'札幌',sun:['6:22','17:15'],tp:[0.4,-6.2],
+  why:['下雪時 JR 可能延誤，維持 10:00 出門、11:30 前到報到區，給延誤留餘裕。'],
+  bk:['Airport 指定席 1/23 台灣 09:00 開賣，是否購買還沒決定。']},
+];
+const CATS=['交通','溫泉','住宿','機票','天氣','其他'];
+const SEED=[
+ ['note','交通','北斗（2/20）指定席 2027/1/20 台灣 09:00 開賣，兩人同一筆訂單買相鄰座位'],
+ ['note','交通','高速おんせん号 2/21 09:24 第一滝本前 → 札幌 11:15，完全預約制、網路先付款；開賣日與行李限制待確認'],
+ ['note','溫泉','兩人都有刺青：三間飯店的大浴場規定都要確認，不能假設可以使用'],
+ ['todo','','護照效期確認'],['todo','','買北斗車票（1/20 台灣 09:00）'],
+ ['pack','','防滑防水雪靴'],['pack','','發熱衣＋手套＋毛帽'],
+];
+
+/* ---------- sync ---------- */
+const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let db=null,mode='wait',items=[],trip={done:{},memo:{}},tripExists=false,readOnly=false;
+const syncEl=document.getElementById('sync');
+function setSync(t,ok){syncEl.textContent=t;syncEl.classList.toggle('ok',!!ok)}
+const qs={};function queue(path,fn){const p=(qs[path]||Promise.resolve()).then(fn).catch(onErr);qs[path]=p;return p}
+function onErr(e){if(e&&(e.code==='permission-denied'||e.code==='unauthenticated')){setSync('需要登入才能修改',false);openLogin()}else{console.warn(e)}}
+function localSave(){store.set('hk_items',items);store.set('hk_trip',trip)}
+function startLocal(){mode='local';items=store.get('hk_items',null);if(!items){items=SEEDDATA.map(x=>Object.assign({},x))}
+ trip=store.get('hk_trip',{done:{},memo:{}});setSync('只存在這台裝置',false);renderAll()}
+const SEEDDATA=[{"id": "n01", "kind": "note", "cat": "交通", "done": false, "at": 1, "text": "北斗（2/20）指定席：2027/1/20 台灣 09:00（日本 10:00）開賣。首選北斗 9 號 10:45，備選 7 號 10:05。兩人同一筆訂單買相鄰座位。", "by": ""}, {"id": "n02", "kind": "note", "cat": "交通", "done": false, "at": 2, "text": "高速おんせん号 2/21：第一滝本前 09:24 上車 → 札幌 北2西3 11:15。完全預約制、網路先付款，最晚發車前 2 小時。開賣日、座位、行李尺寸與件數待確認。", "by": ""}, {"id": "n03", "kind": "note", "cat": "交通", "done": false, "at": 3, "text": "登別站 → 溫泉區的道南巴士班次，還沒配對北斗到站時間。", "by": ""}, {"id": "n04", "kind": "note", "cat": "交通", "done": false, "at": 4, "text": "五稜郭 5 系統巴士（函館站前 4 號乘車處）：冬季去回程班次待確認。行程改成傍晚去，回程可搭市電。", "by": ""}, {"id": "n05", "kind": "note", "cat": "交通", "done": false, "at": 5, "text": "JR 快速 Airport 指定席：1/23 台灣 09:00 開賣，是否要買還沒決定。", "by": ""}, {"id": "n06", "kind": "note", "cat": "溫泉", "done": false, "at": 6, "text": "兩人都有刺青：三間飯店大浴場的規定都要確認，不能假設可以使用，也不能假設可以一起泡。", "by": ""}, {"id": "n07", "kind": "note", "cat": "溫泉", "done": false, "at": 7, "text": "第一瀧本館有沒有適合兩人的私人泡湯替代方案，待確認（不能假設有）。", "by": ""}, {"id": "n08", "kind": "note", "cat": "住宿", "done": false, "at": 8, "text": "函館 Century Marina：最終房型與 Queen／Double 床型待確認。", "by": ""}, {"id": "n09", "kind": "note", "cat": "住宿", "done": false, "at": 9, "text": "第一瀧本館：房型與晚餐方案待確認，尤其晚餐是不是螃蟹吃到飽。", "by": ""}, {"id": "n10", "kind": "note", "cat": "住宿", "done": false, "at": 10, "text": "札幌三井花園 West：有沒有含早餐待確認。11:40 抵達時先寄放行李，不假設能提早入住。", "by": ""}, {"id": "n11", "kind": "note", "cat": "機票", "done": false, "at": 11, "text": "去程 JX860、回程航班與正式起降時間要用電子機票核對；座位 40A／40C 是否相鄰、每人每段 20 公斤託運行李、報到截止時間也要確認。", "by": ""}, {"id": "n12", "kind": "note", "cat": "天氣", "done": false, "at": 12, "text": "出發前一週看預報，決定函館 Day 2／Day 3 要不要互換；前一天和當天再看纜車、步道與交通狀況。", "by": ""}, {"id": "n13", "kind": "note", "cat": "天氣", "done": false, "at": 13, "text": "函館山纜車冬季 10:00–21:00，上行末班 20:30，強風會停駛；冬季登山道路封閉。出發前再查一次。", "by": ""}, {"id": "n14", "kind": "note", "cat": "天氣", "done": true, "at": 14, "text": "五稜郭塔點燈期間只開到 18:00；「五稜星の夢」2026/12/1–2027/2/28，日落點燈到 19:00。", "by": ""}, {"id": "n15", "kind": "note", "cat": "交通", "done": false, "at": 15, "text": "走路 15 分以上改搭計程車：飯店→明治館、金森倉庫→八幡坂上方、纜車下山→十字街、札幌北2西3→飯店、飯店→大通公園、狸小路→電視塔、電視塔→薄野。函館、札幌可用 Uber Taxi；登別溫泉不在 Uber 服務區列表，叫車請找飯店櫃台。", "by": ""}, {"id": "t01", "kind": "todo", "cat": "", "done": false, "at": 101, "text": "確認兩人護照效期", "by": ""}, {"id": "t02", "kind": "todo", "cat": "", "done": false, "at": 102, "text": "1/20 台灣 09:00 買北斗車票（相鄰座位）", "by": ""}, {"id": "t03", "kind": "todo", "cat": "", "done": false, "at": 103, "text": "預約 2/21 高速おんせん号", "by": ""}, {"id": "t04", "kind": "todo", "cat": "", "done": false, "at": 104, "text": "詢問三間飯店刺青與泡湯規定", "by": ""}, {"id": "t05", "kind": "todo", "cat": "", "done": false, "at": 105, "text": "核對電子機票、座位與行李額度", "by": ""}, {"id": "t06", "kind": "todo", "cat": "", "done": false, "at": 106, "text": "準備日本上網（網卡或 eSIM）", "by": ""}, {"id": "t07", "kind": "todo", "cat": "", "done": false, "at": 107, "text": "出發前一週看預報，決定 Day 2/3 是否互換", "by": ""}, {"id": "p01", "kind": "pack", "cat": "", "done": false, "at": 201, "text": "防滑防水雪靴（或可套的冰爪）", "by": ""}, {"id": "p02", "kind": "pack", "cat": "", "done": false, "at": 202, "text": "發熱衣、保暖中層", "by": ""}, {"id": "p03", "kind": "pack", "cat": "", "done": false, "at": 203, "text": "防風防水外套", "by": ""}, {"id": "p04", "kind": "pack", "cat": "", "done": false, "at": 204, "text": "手套、毛帽、圍巾", "by": ""}, {"id": "p05", "kind": "pack", "cat": "", "done": false, "at": 205, "text": "暖暖包", "by": ""}, {"id": "p06", "kind": "pack", "cat": "", "done": false, "at": 206, "text": "乳液、護唇膏（暖氣很乾）", "by": ""}, {"id": "p07", "kind": "pack", "cat": "", "done": false, "at": 207, "text": "行動電源（低溫耗電快）", "by": ""}, {"id": "p08", "kind": "pack", "cat": "", "done": false, "at": 208, "text": "太陽眼鏡（雪地反光）", "by": ""}];
+let user=null,seeded=false,serverSeen=false;
+const authb=document.getElementById('authb'),lm=document.getElementById('login');
+function openLogin(){lm.hidden=false;document.getElementById('lmsg').textContent='';setTimeout(()=>document.getElementById('le').focus(),50)}
+document.getElementById('lc').onclick=()=>{lm.hidden=true};
+authb.onclick=()=>{if(user){firebase.auth().signOut()}else openLogin()};
+document.getElementById('lf').addEventListener('submit',async e=>{e.preventDefault();const m=document.getElementById('lmsg');m.textContent='登入中…';
+ try{await firebase.auth().signInWithEmailAndPassword(document.getElementById('le').value.trim(),document.getElementById('lp').value);lm.hidden=true;document.getElementById('lp').value=''}
+ catch(err){m.textContent=/network/.test(err.code||'')?'沒有網路，連上後再試一次':'Email 或密碼不對，再試一次'}});
+function syncLabel(){if(mode!=='db')return;setSync(user?'兩人同步中':'只能看・登入可編輯',!!user);authb.textContent=user?'登出':'登入編輯';authb.hidden=false}
+function maybeSeed(){if(!user||seeded||!serverSeen||items.length)return;seeded=true;const bt=db.batch();SEEDDATA.forEach(x=>{const d=Object.assign({},x);delete d.id;bt.set(db.collection('items').doc(x.id),d)});bt.commit().catch(onErr)}
+async function startDb(){
+ if(!window.firebase||!window.FB_CONFIG||!FB_CONFIG.apiKey){startLocal();return}
+ try{firebase.initializeApp(FB_CONFIG);try{await firebase.firestore().enablePersistence({synchronizeTabs:true})}catch(e){}}catch(e){console.warn(e);startLocal();return}
+ db=firebase.firestore();mode='db';readOnly=true;setSync('連線中…',false);
+ const timer=setTimeout(()=>{if(!serverSeen)setSync(items.length?'離線中・顯示上次資料':'資料暫時連不上',false)},10000);
+ firebase.auth().onAuthStateChanged(u=>{user=u;readOnly=!u;syncLabel();renderAll();maybeSeed()});
+ db.collection('items').onSnapshot({includeMetadataChanges:true},sn=>{items=sn.docs.map(d=>Object.assign({id:d.id},d.data()));if(!sn.metadata.fromCache){serverSeen=true;clearTimeout(timer);syncLabel()}renderLists();renderNotes();maybeSeed()},e=>{clearTimeout(timer);onErr(e)});
+ db.doc('state/trip').onSnapshot(sn=>{tripExists=sn.exists;const d=sn.exists?sn.data():{};trip={done:Object.assign({},d.done||{}),memo:Object.assign({},d.memo||{})};renderDay(false)},e=>onErr(e));
+}
+function newItem(kind,cat,text){text=text.trim();if(!text)return;if(readOnly){openLogin();return}const o={kind,cat:cat||'',text,done:false,by:who(),at:Date.now()};
+ if(mode==='db'){queue('items-new',()=>db.collection('items').add(o))}else{items.push(Object.assign({id:'l'+Date.now()},o));localSave();renderAll()}}
+function patchItem(id,patch){if(readOnly){openLogin();return}if(mode==='db'){queue('items/'+id,()=>db.doc('items/'+id).update(patch))}else{Object.assign(items.find(x=>x.id===id)||{},patch);localSave();renderAll()}}
+function delItem(id){if(readOnly){openLogin();return}if(mode==='db'){queue('items/'+id,()=>db.doc('items/'+id).delete())}else{items=items.filter(x=>x.id!==id);localSave();renderAll()}}
+function patchTrip(patch){if(readOnly){openLogin();return}
+ for(const k of ['done','memo'])if(patch[k])Object.assign(trip[k],patch[k]);
+ if(mode==='db'){queue('state/trip',()=>db.doc('state/trip').set(patch,{merge:true}))}else localSave()}
+const who=()=>store.get('hk_who','');
+
+/* ---------- countdown ---------- */
+const T0=Date.parse('2027-02-17T00:00:00+08:00'),T1=Date.parse('2027-02-23T23:59:59+09:00');
+const cdEl=document.getElementById('cd');
+function tick(){const n=Date.now();let h;
+ if(n<T0){let s=Math.floor((T0-n)/1000);const D=Math.floor(s/86400);s%=86400;const H=Math.floor(s/3600),M=Math.floor(s%3600/60),Sx=s%60;
+  h=[[D,'天'],[H,'時'],[M,'分'],[Sx,'秒']].map(([v,l])=>`<div><b>${String(v).padStart(l==='天'?1:2,'0')}</b><span>${l}</span></div>`).join('')}
+ else if(n<=T1){const day=Math.min(7,Math.floor((n-Date.parse('2027-02-17T00:00:00+09:00'))/86400000)+1);h=`<div><b>Day ${day}</b><span>旅行進行中</span></div>`}
+ else h=`<div><b>♡</b><span>一起去過北海道了</span></div>`;
+ cdEl.innerHTML=h}
+tick();setInterval(tick,1000);
+// hero snow
+{const g=document.getElementById('flakes');let h='';for(let i=0;i<34;i++){const x=(i*97)%560,y=(i*53)%280,r=1.5+(i%4);h+=`<circle cx="${x}" cy="${y}" r="${r}" opacity="${.55+(i%3)*.15}"/>`}g.innerHTML=h}
+
+/* ---------- day view ---------- */
+let curDay=(()=>{const n=Date.now();if(n>=T0&&n<=T1)return Math.min(7,Math.floor((n-Date.parse('2027-02-17T00:00:00+09:00'))/86400000)+1);return 1})();
+const tabs=document.getElementById('tabs'),dv=document.getElementById('dayview');
+tabs.innerHTML=DAYS.map(d=>`<button role="tab" data-d="${d.d}" id="tab${d.d}"><b>Day ${d.d}</b><span>${d.date}（${d.wd}）</span></button>`).join('');
+tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b){curDay=+b.dataset.d;renderDay(true);selectMapDay(curDay)}});
+const CHECK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>';
+let memoTimer=null;
+function renderDay(full){
+ for(const b of tabs.children)b.classList.toggle('on',+b.dataset.d===curDay);
+ const D=DAYS[curDay-1],st=S.filter(s=>s.day===curDay&&s.kind!=='virt');
+ const ta=document.getElementById('memo');
+ if(!full&&ta&&document.activeElement===ta){ // keep typing; only refresh checks
+  for(const li of dv.querySelectorAll('.tl li')){const on=!!trip.done[li.dataset.id];li.classList.toggle('done',on);li.querySelector('.chk').classList.toggle('on',on)}return}
+ const span=t=>{const[a,b]=t.split(':').map(Number);return a*60+b};
+ const dlen=span(D.sun[1])-span(D.sun[0]);
+ dv.innerHTML=`<div class="daygrid"><div class="card">
+  <div class="dtitle"><h3>Day ${D.d}｜${esc(D.title)}</h3><span class="r">${D.date}（${D.wd}）· ${D.city}</span></div>
+  <ol class="tl">${st.map(s=>`<li data-id="${s.id}" class="${trip.done[s.id]?'done':''}"><div class="tm">${s.t}</div><div>
+   ${s.mode?`<span class="mv">${MODES[s.mode]}${s.leg?' · '+esc(s.leg):''}</span>`:''}
+   <div class="nm">${esc(s.name)}${s.w?'<span class="tag w">天氣優化</span>':''}</div>${s.note?`<div class="nt">${esc(s.note)}</div>`:''}<a class="gm" href="${gmUrl(s)}" target="_blank" rel="noopener">Google 地圖 ↗</a></div>
+   <button class="chk ${trip.done[s.id]?'on':''}" aria-label="標記去過 ${esc(s.name)}" aria-pressed="${!!trip.done[s.id]}" >${CHECK}</button></li>`).join('')}</ol>
+ </div><div class="side">
+  <div class="card"><h3>這天的天氣與日照</h3><div class="wx" style="margin-top:10px">
+   <div><b>${D.tp?D.tp[0]+'°':'—'}</b><span>${D.tp?'平均高溫':'山區更冷'}</span></div><div><b>${D.tp?D.tp[1]+'°':'—'}</b><span>${D.tp?'平均低溫':'無資料'}</span></div><div><b>${D.sun[1]}</b><span>日落（約）</span></div></div>
+   <p class="small" style="margin-top:8px">白天約 ${Math.floor(dlen/60)} 小時 ${dlen%60} 分。溫度為二月歷年平均，非預報。</p></div>
+  <div class="card"><h3>為什麼這樣排</h3><ul class="why">${D.why.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
+  <div class="card"><h3>雪天備案</h3><ul class="bk">${D.bk.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
+  <div class="card"><h3>我們的小筆記</h3><textarea id="memo" maxlength="2000" placeholder="想吃的店、想拍的照片…會同步給對方" ></textarea><p class="small" id="memost"></p></div>
+ </div></div>`;
+ document.getElementById('memo').value=trip.memo['d'+curDay]||'';
+}
+dv.addEventListener('click',e=>{const b=e.target.closest('.chk');if(!b||readOnly)return;const id=b.closest('li').dataset.id;const v=!trip.done[id];patchTrip({done:{[id]:v}});renderDay(false);const li=b.closest('li');li.classList.toggle('done',v);b.classList.toggle('on',v);b.setAttribute('aria-pressed',v)});
+dv.addEventListener('input',e=>{if(e.target.id!=='memo')return;const v=e.target.value,k='d'+curDay;const ms=document.getElementById('memost');ms.textContent='儲存中…';clearTimeout(memoTimer);
+ memoTimer=setTimeout(()=>{patchTrip({memo:{[k]:v}});(qs['state/trip']||Promise.resolve()).then(()=>{const m=document.getElementById('memost');if(m)m.textContent=mode==='db'?'已同步':'已存在這台裝置'})},800)});
+
+/* ---------- notes & lists ---------- */
+let nf='全部';
+const nfilt=document.getElementById('nfilt'),ngrid=document.getElementById('ngrid');
+document.getElementById('ncat').innerHTML=CATS.map(c=>`<option>${c}</option>`).join('');
+function renderNotes(){
+ const ns=items.filter(x=>x.kind==='note').sort((a,b)=>(a.done-b.done)||((a.at||0)-(b.at||0)));
+ const cats=['全部','待確認',...CATS.filter(c=>ns.some(n=>n.cat===c))];
+ nfilt.innerHTML=cats.map(c=>`<button class="${c===nf?'on':''}" data-c="${esc(c)}">${esc(c)}${c==='待確認'?' '+ns.filter(n=>!n.done).length:''}</button>`).join('');
+ const vis=ns.filter(n=>nf==='全部'||(nf==='待確認'?!n.done:n.cat===nf));
+ ngrid.innerHTML=vis.length?vis.map(n=>`<div class="note ${n.done?'done':''}" data-id="${esc(n.id)}"><div class="top"><span class="cat">${esc(n.cat||'其他')}</span>
+  <button class="st" data-a="tog" >${n.done?'已確認 ✓':'待確認'}</button></div>
+  <div class="tx">${esc(n.text)}</div><div class="ft"><span>${n.by?esc(n.by)+' 寫的':''}</span><span>
+  <button class="ib" data-a="edit" >修改</button><button class="ib" data-a="del" >刪除</button></span></div></div>`).join(''):`<p class="empty">${mode==='wait'?'讀取中…':'這裡還沒有項目，在下面新增第一則吧。'}</p>`;
+}
+nfilt.addEventListener('click',e=>{const b=e.target.closest('button');if(b){nf=b.dataset.c;renderNotes()}});
+ngrid.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const card=b.closest('.note'),id=card.dataset.id,n=items.find(x=>x.id===id);if(!n)return;
+ if(b.dataset.a==='tog')patchItem(id,{done:!n.done});
+ else if(b.dataset.a==='del'){if(b.dataset.sure){delItem(id)}else{b.dataset.sure=1;b.textContent='確定刪除？';setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent='刪除'}},3000)}}
+ else if(b.dataset.a==='edit'){const tx=card.querySelector('.tx');const ta=document.createElement('textarea');ta.value=n.text;ta.maxLength=300;tx.replaceWith(ta);ta.focus();b.textContent='儲存';b.dataset.a='save'}
+ else if(b.dataset.a==='save'){const ta=card.querySelector('textarea');const v=ta.value.trim();if(v&&v!==n.text)patchItem(id,{text:v});else renderNotes()}});
+document.getElementById('nadd').addEventListener('submit',e=>{e.preventDefault();const t=document.getElementById('ntext');newItem('note',document.getElementById('ncat').value,t.value);t.value=''});
+for(const f of document.querySelectorAll('form[data-kind]'))f.addEventListener('submit',e=>{e.preventDefault();const i=f.querySelector('input');newItem(f.dataset.kind,'',i.value);i.value=''});
+function renderLists(){for(const k of ['todo','pack']){const ls=items.filter(x=>x.kind===k).sort((a,b)=>(a.at||0)-(b.at||0));const ul=document.getElementById('l'+k);
+ ul.innerHTML=ls.length?ls.map(x=>`<li class="${x.done?'done':''}" data-id="${esc(x.id)}"><label><input type="checkbox" ${x.done?'checked':''} ><span>${esc(x.text)}</span></label><button class="ib" data-a="del" aria-label="刪除" >刪除</button></li>`).join(''):`<li class="empty">${mode==='wait'?'讀取中…':'還沒有項目'}</li>`;
+ const dn=ls.filter(x=>x.done).length;document.getElementById('p'+k).style.width=(ls.length?dn/ls.length*100:0)+'%'}}
+for(const k of ['todo','pack']){const ul=document.getElementById('l'+k);
+ ul.addEventListener('change',e=>{const li=e.target.closest('li');if(li)patchItem(li.dataset.id,{done:e.target.checked})});
+ ul.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.sure)delItem(b.closest('li').dataset.id);else{b.dataset.sure=1;b.textContent='確定？';setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent='刪除'}},3000)}})}
+const whoEl=document.getElementById('who');whoEl.value=who();whoEl.addEventListener('change',()=>store.set('hk_who',whoEl.value.trim()));
+function renderAll(){renderNotes();renderLists();renderDay(true)}
+
+/* ---------- daylight chart ---------- */
+{const mm=t=>{const[a,b]=t.split(':').map(Number);return a*60+b},A=5*60,B=20*60,pc=m=>((m-A)/(B-A)*100).toFixed(2);
+ const KEY={1:['16:30'],2:['16:15','13:15'],3:['16:15'],4:['14:30'],5:['11:15'],6:['10:40','16:30'],7:['10:30']};
+ document.getElementById('dl').innerHTML=`<div class="ax"><span></span><div><span>5:00</span><span>9:00</span><span>13:00</span><span>17:00</span><span>20:00</span></div><span></span></div>`+
+ DAYS.map(d=>`<div class="row"><span>Day ${d.d} ${d.date}</span><div class="bar"><i style="left:${pc(mm(d.sun[0]))}%;right:${(100-pc(mm(d.sun[1])))}%"></i>${KEY[d.d].map(k=>`<u style="left:calc(${pc(mm(k))}% - 2px)" title="${k}"></u>`).join('')}</div><span>${d.sun[0]}–${d.sun[1]}</span></div>`).join('')+
+ `<p class="small">函館（Day 1–4）與札幌（Day 5–7）日出日落為同日期往年資料推估，誤差約 1–2 分鐘。</p>`}
+
+/* ---------- 3D map (WebGL terrain + overlay) ---------- */
+const COAST=[[140.20,41.40],[140.10,41.43],[140.02,41.55],[140.12,41.87],[139.98,42.12],[139.85,42.45],[140.05,42.70],[140.23,42.80],[140.50,42.98],[140.34,43.33],[140.53,43.30],[140.78,43.20],[141.00,43.19],[141.32,43.25],[141.38,43.60],[141.63,43.95],[141.65,44.40],[141.67,44.88],[141.68,45.40],[141.94,45.52],[142.58,44.94],[143.35,44.36],[144.27,44.02],[144.66,43.91],[145.33,44.35],[145.19,44.02],[145.12,43.66],[145.30,43.58],[145.58,43.33],[145.82,43.38],[145.10,43.08],[144.38,42.98],[143.32,42.29],[143.25,41.93],[142.77,42.16],[142.37,42.33],[141.95,42.55],[141.60,42.63],[141.35,42.55],[141.10,42.443],[140.98,42.36],[140.93,42.30],[140.98,42.34],[140.86,42.47],[140.60,42.55],[140.37,42.55],[140.28,42.25],[140.45,42.12],[140.58,42.10],[140.82,42.03],[141.05,41.90],[141.18,41.81],[141.00,41.73],[140.83,41.765],[140.79,41.776],[140.755,41.772],[140.738,41.766],[140.726,41.752],[140.705,41.747],[140.690,41.757],[140.700,41.765],[140.712,41.7685],[140.723,41.771],[140.724,41.776],[140.726,41.784],[140.70,41.81],[140.655,41.818],[140.55,41.76],[140.43,41.68],[140.40,41.58],[140.25,41.48]].map(([a,b])=>P(a,b));
+function inPoly(p,poly){let c=false;for(let i=0,j=poly.length-1;i<poly.length;j=i++){const[a,b]=poly[i],[d,e]=poly[j];if((b>p[1])!==(e>p[1])&&p[0]<(d-a)*(p[1]-b)/(e-b)+a)c=!c}return c}
+const MT=[[140.7046,41.7590,.30,.75],[141.166,41.805,.6,2.5],[140.78,41.89,.45,4],[140.64,41.88,.55,4],[140.677,42.063,1.1,4.5],[140.35,41.75,.7,6],[140.25,41.55,.6,6],[140.15,41.95,.8,7],[140.30,42.20,.9,7],[140.33,42.42,1.0,5],[140.811,42.827,1.9,5.5],[140.65,42.86,1.2,5],[140.839,42.544,.7,2.5],[141.05,42.65,1.2,5],[141.165,42.505,.45,2.5],[141.377,42.690,1.0,3],[141.285,42.793,1.3,3],[141.13,42.95,1.2,6],[141.196,43.079,1.0,3.5],[141.322,43.023,.5,1.2],[141.05,43.02,.9,6],[141.9,42.9,.5,10]].map(m=>({xy:P(m[0],m[1]),h:m[2],r:m[3]}));
+const DIP={xy:P(141.1505,42.4985),r:.28};
+const FLATS=[[P(140.74,41.785),4.5],[P(141.35,43.065),7],[P(141.10,42.45),2],[P(140.82,41.77),2],[P(141.68,42.79),4]];
+const nz=(x,y)=>Math.sin(x*.21+Math.cos(y*.17))*.5+Math.sin(y*.13+x*.07)*.35+Math.sin((x+y)*.31)*.15;
+function sdist(x,y){let m=1e9;const n=COAST.length;for(let i=0,j=n-1;i<n;j=i++){const[a,b]=COAST[j],[c,d]=COAST[i],ex=c-a,ey=d-b,l=ex*ex+ey*ey,t=l?Math.max(0,Math.min(1,((x-a)*ex+(y-b)*ey)/l)):0,dx=x-a-ex*t,dy=y-b-ey*t;m=Math.min(m,dx*dx+dy*dy)}m=Math.sqrt(m);return inPoly([x,y],COAST)?m:-m}
+function hgt(x,y){return inPoly([x,y],COAST)?.012:-.02}
+const GM={hkd:'函館空港',hst:'函館駅',ctm:'センチュリーマリーナ函館',mjk:'はこだて明治館',knm:'金森赤レンガ倉庫',hmz:'八幡坂 函館',mtm:'函館ハリストス正教会',rpw:'函館山ロープウェイ 山麓駅',mth:'函館山展望台',jjg:'十字街 電停 函館',asi:'函館朝市',gtw:'五稜郭タワー',gpk:'五稜郭公園',gdn:'五稜郭公園前 電停',nst:'登別駅',tkm:'第一滝本館',tkm3:'第一滝本前 バス停',jgk:'登別地獄谷',mgw:'三井ガーデンホテル札幌ウエスト',sst:'札幌駅',odr:'大通公園',plt:'ポールタウン 札幌',tnk:'狸小路商店街',tvt:'さっぽろテレビ塔',ssk:'すすきの駅',cts:'新千歳空港 国際線ターミナル'};
+const gmUrl=s=>{const q=GM[s.id]||GM[s.id.replace(/\d+$/,'')];return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q||(s.lat+','+s.lon))};
+const CITY=[['函館',140.735,41.79],['登別溫泉',141.147,42.50],['札幌',141.35,43.07],['新千歲機場',141.68,42.79]].map(c=>({n:c[0],xy:P(c[1],c[2])}));
+
+const box=document.getElementById('mapbox'),glc=document.getElementById('gl'),cv=document.getElementById('cv'),ctx=cv.getContext('2d'),cap=document.getElementById('cap');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let W=0,H=0,DPR=1,F=1,night=document.documentElement.dataset.theme==='dark'||(!document.documentElement.dataset.theme&&matchMedia('(prefers-color-scheme: dark)').matches);
+const cam={tx:0,ty:0,d:300,yaw:0,pitch:.98};let anim=null,mapDay=0,sel=null,visible=true,dirty=true,VP=null,EYE=[0,0,0];
+const FOV=.84;
+/* --- GL --- */
+const gl=glc.getContext('webgl',{antialias:true,alpha:true});
+const meshes=[];let prog=null,LOC={};
+const VS=`attribute vec2 aXY;attribute float aB;attribute float aZ;attribute vec3 aN;attribute vec3 aC;attribute float aE;
+uniform mat4 uVP;uniform float uEx;varying vec3 vN;varying vec3 vC;varying vec3 vW;varying float vE;
+void main(){vec3 w=vec3(aXY,aB*uEx+aZ);vW=w;vN=aN;vC=aC;vE=aE;gl_Position=uVP*vec4(w,1.0);}`;
+const FS=`precision mediump float;varying vec3 vN;varying vec3 vC;varying vec3 vW;varying float vE;
+uniform vec3 uL;uniform vec3 uLC;uniform vec3 uAmb;uniform vec3 uFog;uniform vec3 uEye;uniform vec3 uWarm;uniform float uFN;uniform float uFF;uniform float uNight;
+void main(){vec3 n=normalize(vN);float d=max(dot(n,uL),0.0);vec3 c=vC*(uAmb+uLC*d);c+=vE*uWarm*uNight;
+float f=smoothstep(uFN,uFF,distance(vW,uEye));gl_FragColor=vec4(mix(c,uFog,f),1.0);}`;
+function sh(t,s){const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(o));return o}
+const ST=11;// floats per vertex: x y base z nx ny nz r g b e
+function upload(arr,idx){const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(arr),gl.STATIC_DRAW);
+ const m={b,n:arr.length/ST};if(idx){const big=arr.length/ST>65535;m.i=gl.createBuffer();m.t=big?gl.UNSIGNED_INT:gl.UNSIGNED_SHORT;gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,m.i);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,big?new Uint32Array(idx):new Uint16Array(idx),gl.STATIC_DRAW);m.n=idx.length}return m}
+const mix3=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t];
+function tcol(x,y,h){return h<0?[.62,.8,.9]:[1.1,1.085,1.1]}
+const HOLES=[[140.67,41.735,140.80,41.81],[141.09,42.44,141.175,42.51],[141.31,43.035,141.39,43.085]].map(r=>[...P(r[0],r[1]),...P(r[2],r[3])]);
+function grid(lon0,lat0,lon1,lat1,step,holes){const[x0,y0]=P(lon0,lat0),[x1,y1]=P(lon1,lat1),nx=Math.ceil((x1-x0)/step)+1,ny=Math.ceil((y1-y0)/step)+1,Hh=new Float32Array(nx*ny);
+ for(let j=0;j<ny;j++)for(let i=0;i<nx;i++)Hh[j*nx+i]=hgt(x0+i*step,y0+j*step);
+ const v=[],idx=[],at=(i,j)=>Hh[Math.max(0,Math.min(ny-1,j))*nx+Math.max(0,Math.min(nx-1,i))];
+ for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){const x=x0+i*step,y=y0+j*step,h=Hh[j*nx+i];let a=-(at(i+1,j)-at(i-1,j))*3/(2*step),b=-(at(i,j+1)-at(i,j-1))*3/(2*step),l=Math.hypot(a,b,1);const c=tcol(x,y,h);
+  v.push(x,y,h,0,a/l,b/l,1/l,c[0],c[1],c[2],0)}
+ for(let j=0;j<ny-1;j++)for(let i=0;i<nx-1;i++){const k=j*nx+i;if(Hh[k]<-.015&&Hh[k+1]<-.015&&Hh[k+nx]<-.015&&Hh[k+nx+1]<-.015)continue;if(holes){const cx=x0+(i+.5)*step,cy=y0+(j+.5)*step;if(holes.some(r=>cx>r[0]+step*.5&&cx<r[2]-step*.5&&cy>r[1]+step*.5&&cy<r[3]-step*.5))continue}idx.push(k,k+1,k+nx+1,k,k+nx+1,k+nx)}
+ return upload(v,idx)}
+// buildings
+const BV=[];
+function tri(a,b,c,base,col,e){const u=[b[0]-a[0],b[1]-a[1],b[2]-a[2]],w=[c[0]-a[0],c[1]-a[1],c[2]-a[2]];let n=[u[1]*w[2]-u[2]*w[1],u[2]*w[0]-u[0]*w[2],u[0]*w[1]-u[1]*w[0]];const l=Math.hypot(...n)||1;n=n.map(q=>q/l);
+ for(const p of [a,b,c])BV.push(p[0],p[1],base,p[2],n[0],n[1],n[2],col[0],col[1],col[2],e)}
+function quad(a,b,c,d,base,col,e){tri(a,b,c,base,col,e);tri(a,c,d,base,col,e)}
+function boxAt(x,y,w,dp,h,wall,roof,e=0,z0=0,baseH){const base=baseH??Math.max(hgt(x,y),.012),a=w/2,b=dp/2,z1=z0+h;
+ const p=[[x-a,y-b],[x+a,y-b],[x+a,y+b],[x-a,y+b]];
+ for(let i=0;i<4;i++){const q=p[i],r=p[(i+1)%4];quad([q[0],q[1],z0],[r[0],r[1],z0],[r[0],r[1],z1],[q[0],q[1],z1],base,wall,e)}
+ quad([p[0][0],p[0][1],z1],[p[1][0],p[1][1],z1],[p[2][0],p[2][1],z1],[p[3][0],p[3][1],z1],base,roof,0);return base}
+function house(x,y,w,dp,h,wall,roof,e){const base=boxAt(x,y,w,dp,h,wall,wall,e),a=w/2+.004,b=dp/2+.004,z=h,rz=h+w*.45;
+ quad([x-a,y-b,z],[x+a,y-b,z],[x+a,y,rz],[x-a,y,rz],base,roof,0);quad([x+a,y+b,z],[x-a,y+b,z],[x-a,y,rz],[x+a,y,rz],base,roof,0);
+ tri([x-a,y-b,z],[x-a,y,rz],[x-a,y+b,z],base,wall,0);tri([x+a,y+b,z],[x+a,y,rz],[x+a,y-b,z],base,wall,0)}
+function buildCity(){
+ // Goryokaku star moat + lights + tower
+ {const c=P(140.7575,41.7972),base=Math.max(hgt(c[0],c[1]),.012)+.0006,O=[],I=[];for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,r=i%2?.19:.37,r2=i%2?.15:.31;O.push([c[0]+Math.cos(a)*r,c[1]+Math.sin(a)*r,.0008]);I.push([c[0]+Math.cos(a)*r2,c[1]+Math.sin(a)*r2,.0008])}
+  for(let i=0;i<10;i++){const j=(i+1)%10;quad(O[i],O[j],I[j],I[i],base,[.62,.82,.93],0)}
+  for(let i=0;i<10;i++){const a=O[i],b=O[(i+1)%10];for(let k=0;k<8;k++){const t=k/8;boxAt(a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,.008,.008,.006,[1,.85,.5],[1,.85,.5],2.2,0,base)}}
+  const tw=P(140.7539,41.7946);boxAt(tw[0],tw[1],.022,.022,.09,[.95,.95,.97],[.8,.8,.85],.8);boxAt(tw[0],tw[1],.04,.04,.018,[.85,.9,.98],[.9,.9,.95],1.2,.09)}
+}
+function landMesh(){const p=COAST.slice();let ar=0;for(let i=0;i<p.length;i++){const a=p[i],b=p[(i+1)%p.length];ar+=a[0]*b[1]-b[0]*a[1]}if(ar<0)p.reverse();
+ const cr=(a,b,c)=>(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]),ins=(q,a,b,c)=>cr(a,b,q)>=0&&cr(b,c,q)>=0&&cr(c,a,q)>=0;
+ const idx=p.map((_,i)=>i),T=[];let guard=0;
+ while(idx.length>3&&guard++<20000){let f=false;for(let i=0;i<idx.length;i++){const ia=idx[(i+idx.length-1)%idx.length],ib=idx[i],ic=idx[(i+1)%idx.length],a=p[ia],b=p[ib],c=p[ic];if(cr(a,b,c)<=0)continue;let ok=true;for(const j of idx){if(j===ia||j===ib||j===ic)continue;if(ins(p[j],a,b,c)){ok=false;break}}if(ok){T.push([a,b,c]);idx.splice(i,1);f=true;break}}if(!f)break}
+ if(idx.length===3)T.push(idx.map(i=>p[i]));
+ const v=[],LC=[1.1,1.085,1.1],WC=[.86,.9,.97],pv=(x,y,b,n,c)=>v.push(x,y,b,0,n[0],n[1],n[2],c[0],c[1],c[2],0);
+ for(const t of T)for(const q of t)pv(q[0],q[1],.012,[0,0,1],LC);
+ for(let i=0;i<p.length;i++){const a=p[i],b=p[(i+1)%p.length],dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1,n=[dy/l,-dx/l,0];
+  pv(a[0],a[1],.012,n,WC);pv(b[0],b[1],.012,n,WC);pv(b[0],b[1],-.02,n,WC);pv(a[0],a[1],.012,n,WC);pv(b[0],b[1],-.02,n,WC);pv(a[0],a[1],-.02,n,WC)}
+ return upload(v)}
+let glOK=false;
+try{if(!gl)throw new Error('no webgl');prog=gl.createProgram();gl.attachShader(prog,sh(gl.VERTEX_SHADER,VS));gl.attachShader(prog,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(prog);
+ if(!gl.getProgramParameter(prog,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(prog));gl.useProgram(prog);
+ for(const a of ['aXY','aB','aZ','aN','aC','aE'])LOC[a]=gl.getAttribLocation(prog,a);for(const u of ['uVP','uEx','uL','uLC','uAmb','uFog','uEye','uWarm','uFN','uFF','uNight'])LOC[u]=gl.getUniformLocation(prog,u);
+ meshes.push({m:upload([-400,-400,-.004,0,0,0,1,1,1,1,0, 400,-400,-.004,0,0,0,1,1,1,1,0, 400,400,-.004,0,0,0,1,1,1,1,0, -400,-400,-.004,0,0,0,1,1,1,1,0, 400,400,-.004,0,0,0,1,1,1,1,0, -400,400,-.004,0,0,0,1,1,1,1,0]),sea:1});
+ meshes.push({m:landMesh()});
+
+ buildCity();meshes.push({m:upload(BV)});glOK=true}catch(e){console.warn(e);box.insertAdjacentHTML('beforeend','<p style="position:absolute;inset:auto 16px 80px;background:var(--card);padding:10px 14px;border-radius:14px">這個瀏覽器不支援 3D 顯示，請用右側清單與 Google 地圖連結。</p>')}
+function bind(m){gl.bindBuffer(gl.ARRAY_BUFFER,m.b);const S4=ST*4;const at=(n,size,off)=>{gl.enableVertexAttribArray(LOC[n]);gl.vertexAttribPointer(LOC[n],size,gl.FLOAT,false,S4,off*4)};
+ at('aXY',2,0);at('aB',1,2);at('aZ',1,3);at('aN',3,4);at('aC',3,7);at('aE',1,10)}
+const SEAC=[[.74,.98,1],[.25,.35,.67]],FOGC=[[.93,.95,.98],[.20,.20,.36]];
+function persp(fy,a,n,f){const t=1/Math.tan(fy/2),q=1/(n-f);return[t/a,0,0,0,0,t,0,0,0,0,(f+n)*q,-1,0,0,2*f*n*q,0]}
+function look(e,c){const sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],nm=a=>{const l=Math.hypot(...a);return a.map(v=>v/l)},cr=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],dt=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+ const z=nm(sub(e,c)),x=nm(cr([0,0,1],z)),y=cr(z,x);return[x[0],y[0],z[0],0,x[1],y[1],z[1],0,x[2],y[2],z[2],0,-dt(x,e),-dt(y,e),-dt(z,e),1]}
+function mul(a,b){const o=new Array(16);for(let i=0;i<4;i++)for(let j=0;j<4;j++){let s=0;for(let k=0;k<4;k++)s+=a[k*4+j]*b[i*4+k];o[i*4+j]=s}return o}
+const exag=()=>Math.max(1.5,Math.min(6,cam.d/20));
+function camUpdate(){const cp=Math.cos(cam.pitch),sp=Math.sin(cam.pitch),cy=Math.cos(cam.yaw),sy=Math.sin(cam.yaw);EYE=[cam.tx-cam.d*cp*sy,cam.ty-cam.d*cp*cy,cam.d*sp];
+ VP=mul(persp(FOV,W/H,cam.d*.02,cam.d*40+60),look(EYE,[cam.tx,cam.ty,0]))}
+function proj(x,y,z){const m=VP,cx=m[0]*x+m[4]*y+m[8]*z+m[12],cy=m[1]*x+m[5]*y+m[9]*z+m[13],w=m[3]*x+m[7]*y+m[11]*z+m[15];if(w<cam.d*.02)return null;return[(cx/w*.5+.5)*W,(.5-cy/w*.5)*H,w]}
+function drawGL(){if(!glOK)return;gl.viewport(0,0,glc.width,glc.height);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);gl.enable(gl.CULL_FACE);gl.cullFace(gl.BACK);gl.disable(gl.CULL_FACE);
+ const N=night?1:0,ex=exag();gl.uniformMatrix4fv(LOC.uVP,false,new Float32Array(VP));gl.uniform1f(LOC.uEx,ex);
+ const L=N?[.3,.5,.8]:[-.55,-.45,.55],ll=Math.hypot(...L);gl.uniform3f(LOC.uL,L[0]/ll,L[1]/ll,L[2]/ll);
+ gl.uniform3fv(LOC.uLC,N?[.25,.28,.45]:[.5,.46,.44]);gl.uniform3fv(LOC.uAmb,N?[.3,.29,.47]:[.6,.6,.68]);gl.uniform3fv(LOC.uFog,FOGC[N]);gl.uniform3fv(LOC.uEye,EYE);gl.uniform3fv(LOC.uWarm,[1,.78,.45]);
+ gl.uniform1f(LOC.uFN,cam.d*1.6);gl.uniform1f(LOC.uFF,cam.d*7+20);gl.uniform1f(LOC.uNight,N);
+ for(const o of meshes){bind(o.m);if(o.sea){const c=SEAC[N];gl.disableVertexAttribArray(LOC.aC);gl.vertexAttrib3f(LOC.aC,c[0],c[1],c[2])}
+  
+  if(o.sea)gl.depthMask(true);if(o.m.i){gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,o.m.i);gl.drawElements(gl.TRIANGLES,o.m.n,o.m.t,0)}else gl.drawArrays(gl.TRIANGLES,0,o.m.n);
+  gl.disable(gl.POLYGON_OFFSET_FILL);if(o.sea)gl.enableVertexAttribArray(LOC.aC)}}
+function resize(){const r=box.getBoundingClientRect();W=r.width;H=r.height;DPR=Math.min(2,devicePixelRatio||1);for(const c of [cv,glc]){c.width=Math.round(W*DPR);c.height=Math.round(H*DPR)}F=H/(2*Math.tan(FOV/2));dirty=true}
+const ro=new ResizeObserver(resize);ro.observe(box);resize();
+/* --- overlay --- */
+const gz=s=>Math.max(hgt(s.xy[0],s.xy[1]),.012)*exag();
+const legCache=new Map();
+function legBase(a,b){const k=a.id+'>'+b.id;if(legCache.has(k))return legCache.get(k);const o=[];for(let i=0;i<=28;i++){const t=i/28,x=a.xy[0]+(b.xy[0]-a.xy[0])*t,y=a.xy[1]+(b.xy[1]-a.xy[1])*t;o.push([x,y,Math.max(hgt(x,y),.012)])}legCache.set(k,o);return o}
+function legPts(a,b){const L=Math.hypot(b.xy[0]-a.xy[0],b.xy[1]-a.xy[1]),m=b.mode,ex=exag(),ar=m==='fly'?Math.min(L*.2,30):m==='train'?Math.min(L*.12,12):m==='rope'?.01:(m==='walk'||m==='under')?L*.04+.008:L*.1+.015;
+ const base=legBase(a,b),z0=a.kind==='virt'?0:base[0][2]*ex,z1=b.kind==='virt'?0:base[28][2]*ex;
+ return base.map((p,i)=>{const t=i/28,lin=z0+(z1-z0)*t,g=p[2]*ex,bz=m==='rope'||m==='fly'||m==='train'?lin:Math.max(lin,g);return[p[0],p[1],bz+ar*Math.sin(Math.PI*t)+.004*ex]})}
+function legsFor(day){const o=[];for(const d of day?[day]:[1,2,3,4,5,6,7]){const st=S.filter(s=>s.day===d);for(let i=1;i<st.length;i++){const a=st[i-1],b=st[i];if(Math.hypot(a.xy[0]-b.xy[0],a.xy[1]-b.xy[1])>.01)o.push({a,b,d})}}return o}
+let hits=[],t0=performance.now();const flakes=Array.from({length:70},()=>({x:Math.random(),y:Math.random(),r:1+Math.random()*2.4,s:.02+Math.random()*.05,w:Math.random()*6}));
+function rr(x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
+function heart(x,y,r,c){const g=ctx;g.beginPath();g.moveTo(x,y+r*.9);g.bezierCurveTo(x-r*1.6,y-r*.1,x-r*.7,y-r*1.3,x,y-r*.45);g.bezierCurveTo(x+r*.7,y-r*1.3,x+r*1.6,y-r*.1,x,y+r*.9);g.fillStyle=c;g.fill();g.lineWidth=2.5;g.strokeStyle='#fff';g.stroke()}
+function label(x,y,t,col,rects,force,fs=13){const g=ctx;g.font=`600 ${fs}px "Noto Sans TC",sans-serif`;const w=g.measureText(t).width+16,h=fs+11,R={x:x-w/2,y:y-h/2,w,h};
+ if(!force&&rects.some(o=>R.x<o.x+o.w&&R.x+R.w>o.x&&R.y<o.y+o.h&&R.y+R.h>o.y))return;rects.push(R);
+ g.fillStyle=night?'rgba(39,29,45,.92)':'rgba(255,255,255,.94)';rr(R.x,R.y,w,h,h/2);g.fill();g.fillStyle=col;g.textAlign='center';g.textBaseline='middle';g.fillText(t,x,y+1)}
+function uniqStops(){const seen=new Set(),o=[];for(const s of S){const key=s.kind==='hotel'?s.lon+','+s.lat:s.id;if(seen.has(key))continue;seen.add(key);o.push(s)}return o}
+function drawOverlay(now){const g=ctx;g.setTransform(DPR,0,0,DPR,0,0);g.clearRect(0,0,W,H);const tm=(now-t0)/1000,ex=exag(),rects=[];
+ // steam at Jigokudani
+ if(cam.d<9){const p=proj(DIP.xy[0],DIP.xy[1],gz({xy:DIP.xy}));if(p){for(let i=0;i<7;i++){const k=((tm*.25+i/7)%1),s=(10+k*26)*Math.min(2,4/cam.d+.4);g.globalAlpha=(1-k)*.55;g.fillStyle='#fff';g.beginPath();g.arc(p[0]+Math.sin(i*2.1+tm)*8*k,p[1]-k*70*Math.min(2,4/cam.d+.4),s,0,Math.PI*2);g.fill()}g.globalAlpha=1}}
+ const legs=playing&&curLeg?[curLeg]:[];
+ const vlist=[];
+ for(const L of legs){const pts=legPts(L.a,L.b).map(p=>proj(p[0],p[1],p[2]));const col=DAYCOL[L.d-1];vlist.push({L,pts});let dp=pts;if(travel&&travel.a===L.a&&travel.b===L.b){const k=Math.min(1,(now-travel.st)/travel.dur),e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2,q=pathAt(pts,e);dp=pts.slice(0,Math.floor(28*e)+1);if(q)dp.push([q.x,q.y,1])}
+  const pass=(w,c,dash)=>{g.beginPath();let pen=false;for(const q of dp){if(!q){pen=false;continue}pen?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]);pen=true}g.lineWidth=w;g.strokeStyle=c;g.setLineDash(dash);g.lineDashOffset=-tm*24;g.lineCap='round';g.lineJoin='round';g.stroke()};
+  const dash=L.b.mode==='fly'||L.a.kind==='virt'?[2,9]:(L.b.mode==='walk'||L.b.mode==='under'?[9,7]:[]);
+  pass(8,night?'rgba(20,20,40,.55)':'rgba(255,255,255,.95)',[]);pass(4,col,dash);g.setLineDash([]);
+  const mid=pts[14],e0=pts[0]&&pts[28]?Math.hypot(pts[0][0]-pts[28][0],pts[0][1]-pts[28][1]):999;
+  if(mid&&legs.length<14&&L.b.mode&&e0>80){const t=MODES[L.b.mode];g.font='600 12px "Noto Sans TC",sans-serif';const w=g.measureText(t).width+14;g.fillStyle=night?'#271D2D':'#fff';rr(mid[0]-w/2,mid[1]-11,w,22,11);g.fill();g.fillStyle=col;g.textAlign='center';g.textBaseline='middle';g.fillText(t,mid[0],mid[1]+1)}}
+ if(typeof drawDecor==='function')drawDecor();
+ const dayStops=mapDay?S.filter(s=>s.day===mapDay&&s.kind!=='virt'):[];
+ const ms=(mapDay?S.filter(s=>s.day===mapDay):uniqStops()).map(s=>({s,p:proj(s.xy[0],s.xy[1],s.kind==='virt'?0:gz(s))})).filter(o=>o.p).sort((a,b)=>b.p[2]-a.p[2]);
+ hits=[];
+ for(const o of ms){const p=o.p,s=o.s;if(p[0]<-40||p[0]>W+40||p[1]<-40||p[1]>H+40)continue;const isSel=sel&&sel.id===s.id;
+  if(s.kind==='virt'){label(p[0],p[1]-8,s.day===1?'從台灣出發':'飛回台灣','#2F7FD1',rects,true);continue}
+  g.fillStyle='rgba(40,30,60,.25)';g.beginPath();g.ellipse(p[0],p[1],7,3,0,0,Math.PI*2);g.fill();
+  g.strokeStyle=night?'#ffffffaa':'#3B2A3A88';g.lineWidth=2;g.beginPath();g.moveTo(p[0],p[1]);g.lineTo(p[0],p[1]-14);g.stroke();
+  const y=p[1]-26,r=isSel?15:12;
+  if(s.kind==='hotel')heart(p[0],y,r*1.15,isSel?'#DD3F62':'#9A5BD1');else{g.beginPath();g.arc(p[0],y,r,0,Math.PI*2);g.fillStyle=isSel?'#DD3F62':DAYCOL[s.day-1];g.fill();g.lineWidth=3;g.strokeStyle='#fff';g.stroke()}
+  const idx=mapDay?dayStops.indexOf(s)+1:'';g.fillStyle='#fff';g.font='700 12px "Noto Sans TC",sans-serif';g.textAlign='center';g.textBaseline='middle';if(idx)g.fillText(idx,p[0],y+1);
+  hits.push({s,x:p[0],y});if(mapDay||cam.d<12)label(p[0],y-r-14,s.name,night?'#F7EBF1':'#3B2A3A',rects,isSel)}
+ if(typeof drawVehicle==='function'){if(travel){const k=Math.min(1,(now-travel.st)/travel.dur),e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2,v=vlist.find(v=>v.L.a===travel.a&&v.L.b===travel.b);if(v)drawVehicle(v.pts,e,travel.b.mode,tm,true)}
+  else if(mapDay&&!playing){vlist.forEach((v,i)=>{if(!v.L.b.mode)return;const a=v.pts[0],b=v.pts[28],len=a&&b?Math.hypot(a[0]-b[0],a[1]-b[1]):200;if(len<110)return;const per=legDur(v.L.a,v.L.b)/1000;drawVehicle(v.pts,(tm/per+i*.37)%1,v.L.b.mode,tm,false)})}}
+ if(cam.d>45)for(const c of CITY){const p=proj(c.xy[0],c.xy[1],.05*ex);if(p)label(p[0],p[1]+24,c.n,night?'#ffd77a':'#DD3F62',rects,true,15)}
+ if(!reduce){g.fillStyle='rgba(255,255,255,.85)';for(const f of flakes){f.y+=f.s/60;if(f.y>1.02){f.y=-.02;f.x=Math.random()}const x=(f.x+Math.sin(tm*.6+f.w)*.01)*W;g.beginPath();g.arc(x,f.y*H,f.r,0,Math.PI*2);g.fill()}}}
+function loop(now){if(anim){const k=Math.min(1,(now-anim.t)/anim.dur),e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;for(const p of ['tx','ty','yaw','pitch'])cam[p]=anim.a[p]+(anim.b[p]-anim.a[p])*e;
+  cam.d=Math.exp(Math.log(anim.a.d)+(Math.log(anim.b.d)-Math.log(anim.a.d))*e)*(1+Math.sin(Math.PI*e)*anim.hop);if(k>=1){const cb=anim.cb;anim=null;cb&&cb()}dirty=true}
+ if(visible){if(dirty){camUpdate();drawGL();drawOverlay(now);dirty=false}else if(!reduce)drawOverlay(now)}requestAnimationFrame(loop)}
+new IntersectionObserver(es=>{visible=es[0].isIntersecting;dirty=true}).observe(box);
+
+function flyTo(b,dur=1500,cb){const a={tx:cam.tx,ty:cam.ty,d:cam.d,yaw:cam.yaw,pitch:cam.pitch};b=Object.assign({},a,b);
+ let dy=b.yaw-a.yaw;dy=((dy+Math.PI)%(2*Math.PI)+2*Math.PI)%(2*Math.PI)-Math.PI;b.yaw=a.yaw+dy;
+ const dist=Math.hypot(b.tx-a.tx,b.ty-a.ty);const hop=Math.min(1.2,dist/Math.max(a.d,b.d)*.5);
+ if(reduce){Object.assign(cam,b);dirty=true;cb&&cb();return}anim={a,b,t:performance.now(),dur,hop,cb}}
+function fit(list,pad=1.45){let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;for(const s of list){x0=Math.min(x0,s.xy[0]);x1=Math.max(x1,s.xy[0]);y0=Math.min(y0,s.xy[1]);y1=Math.max(y1,s.xy[1])}
+ const span=Math.max(x1-x0,(y1-y0)*Math.max(1,W/H*.8),.35);return{tx:(x0+x1)/2,ty:(y0+y1)/2-span*.08,d:span*pad*(W<600?1.5:1.15)+.4,pitch:.98}}
+requestAnimationFrame(loop);
+// controls
+const mchips=document.getElementById('mchips'),slist=document.getElementById('slist');
+mchips.innerHTML=`<button data-d="0">全部</button>`+DAYS.map(d=>`<button data-d="${d.d}">D${d.d} ${d.date}</button>`).join('');
+mchips.addEventListener('click',e=>{const b=e.target.closest('button');if(b)selectMapDay(+b.dataset.d,true)});
+function selectMapDay(d,fromChip){mapDay=d;sel=null;cap.classList.remove('show');stopPlay();for(const b of mchips.children)b.classList.toggle('on',+b.dataset.d===d);
+ document.getElementById('play').disabled=!d;document.getElementById('play').style.opacity=d?1:.5;
+ flyTo(fit(d?S.filter(s=>s.day===d&&s.kind!=='virt'):S.filter(s=>s.kind!=='virt'),d?1.45:1.25),1600);renderSlist();
+ if(fromChip&&d){curDay=d;renderDay(true)}}
+function renderSlist(){if(!mapDay){slist.innerHTML=`<h3>七天的路線</h3><ol>${DAYS.map(d=>`<li><button data-day="${d.d}"><span class="num" style="background:${DAYCOL[d.d-1]}">${d.d}</span><span><b>${esc(d.title)}</b><br><span class="t">${d.date}（${d.wd}）· ${d.city}</span></span></button></li>`).join('')}</ol>`;return}
+ const st=S.filter(s=>s.day===mapDay&&s.kind!=='virt');
+ slist.innerHTML=`<h3>Day ${mapDay}｜${esc(DAYS[mapDay-1].title)}</h3><ol>${st.map((s,i)=>`${i&&s.mode?`<div class="leg">↓ ${MODES[s.mode]} ${esc(s.leg)}</div>`:''}<li><button data-id="${s.id}" class="${sel&&sel.id===s.id?'on':''}"><span class="num ${s.kind==='hotel'?'h':''}">${i+1}</span><span><b>${esc(s.name)}</b><br><span class="t">${s.t}</span></span></button></li>`).join('')}</ol>`}
+slist.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.day){selectMapDay(+b.dataset.day,true);return}const s=S.find(x=>x.id===b.dataset.id);if(s)focusStop(s)});
+function focusStop(s,cb,dur){sel=s;showCap(s);renderSlist();const d=s.day===mapDay&&cam.d>40&&!cb?6:Math.min(cam.d,s.kind==='virt'?200:3.2);flyTo({tx:s.xy[0],ty:s.xy[1]-d*.1,d:Math.max(1.4,d)},dur||1300,cb)}
+function showCap(s){cap.innerHTML=`<small>Day ${s.day} · ${s.t||''}${s.mode?' · '+MODES[s.mode]:''}</small><b>${esc(s.name)}</b>${s.note?`<p>${esc(s.note)}</p>`:''}${s.kind!=='virt'?`<p><a href="${gmUrl(s)}" target="_blank" rel="noopener">在 Google 地圖開啟 ↗</a></p>`:''}`;cap.classList.add('show')}
+let playing=false;const playB=document.getElementById('play');
+function stopPlay(){playing=false;travel=null;curLeg=null;playB.textContent='▶ 播放這一天'}
+playB.addEventListener('click',()=>{if(playing){stopPlay();return}if(!mapDay)return;playing=true;playB.textContent='■ 停止';const st=S.filter(s=>s.day===mapDay);let i=0;
+ const step=()=>{if(!playing)return;if(i>=st.length){stopPlay();flyTo(fit(st.filter(s=>s.kind!=='virt')),1600);return}const s=st[i],pv=st[i-1];i++;
+  if(!pv){sel=s.kind==='virt'?null:s;showCap(s);renderSlist();flyTo({tx:s.xy[0],ty:s.xy[1],d:s.kind==='virt'?260:2.5},1300,()=>setTimeout(step,800));return}
+  const L=Math.hypot(s.xy[0]-pv.xy[0],s.xy[1]-pv.xy[1]),d=Math.max(1.6,Math.min(L*1.6+.9,280));
+  curLeg={a:pv,b:s,d:s.day};travel=null;sel=null;showCap(s);renderSlist();
+  flyTo({tx:(s.xy[0]+pv.xy[0])/2,ty:(s.xy[1]+pv.xy[1])/2-d*.08,d},1500,()=>{if(!playing)return;const D=legDur(pv,s);travel=reduce?null:{a:pv,b:s,st:performance.now(),dur:D};
+   setTimeout(()=>{if(!playing)return;travel=null;sel=s.kind==='virt'?null:s;renderSlist();dirty=true;setTimeout(step,1200)},reduce?700:D)})};step()});
+document.getElementById('night').addEventListener('click',e=>{night=!night;e.currentTarget.classList.toggle('on',night);box.classList.toggle('night',night);dirty=true});
+document.getElementById('night').classList.toggle('on',night);box.classList.toggle('night',night);
+document.getElementById('zin').onclick=()=>flyTo({d:cam.d/1.8},500);
+document.getElementById('zout').onclick=()=>flyTo({d:Math.min(900,cam.d*1.8)},500);
+document.getElementById('zfit').onclick=()=>selectMapDay(mapDay);
+// pointer
+const ptrs=new Map();let downAt=null,moved=0,lastPinch=null;
+cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});downAt={x:e.clientX,y:e.clientY,b:e.button,sh:e.shiftKey};moved=0;lastPinch=null;anim=null;stopPlay()});
+cv.addEventListener('pointermove',e=>{const p=ptrs.get(e.pointerId);if(!p)return;const dx=e.clientX-p.x,dy=e.clientY-p.y;p.x=e.clientX;p.y=e.clientY;moved+=Math.abs(dx)+Math.abs(dy);
+ if(ptrs.size===1){if(downAt&&(downAt.b===2||downAt.sh))pan(dx,dy);else{cam.yaw-=dx*.006;cam.pitch=Math.max(.42,Math.min(1.5,cam.pitch+dy*.005))}}
+ else if(ptrs.size===2){const [a,b]=[...ptrs.values()],dist=Math.hypot(a.x-b.x,a.y-b.y),mx=(a.x+b.x)/2,my=(a.y+b.y)/2;if(lastPinch){cam.d=Math.max(.3,Math.min(900,cam.d*lastPinch.dist/dist));pan(mx-lastPinch.mx,my-lastPinch.my)}lastPinch={dist,mx,my}}
+ dirty=true});
+const up=e=>{ptrs.delete(e.pointerId);lastPinch=null;if(ptrs.size===0&&downAt&&moved<6){const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;let best=null,bd=26;for(const h of hits){const d=Math.hypot(h.x-x,h.y-y);if(d<bd){bd=d;best=h}}if(best){if(!mapDay){selectMapDay(best.s.day,true)}else focusStop(best.s)}}downAt=null};
+cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);cv.addEventListener('contextmenu',e=>e.preventDefault());
+cv.addEventListener('wheel',e=>{e.preventDefault();anim=null;cam.d=Math.max(.3,Math.min(900,cam.d*Math.exp(e.deltaY*.0015)));dirty=true},{passive:false});
+function pan(dx,dy){const k=cam.d/F,fx=Math.sin(cam.yaw),fy=Math.cos(cam.yaw),rx=fy,ry=-fx,s=1/Math.max(.35,Math.sin(cam.pitch));cam.tx-=(rx*dx-fx*dy*s)*k;cam.ty-=(ry*dx-fy*dy*s)*k}
+window.addEventListener('keydown',e=>{if(document.activeElement!==cv)return;if(e.key==='ArrowLeft')cam.yaw+=.1;else if(e.key==='ArrowRight')cam.yaw-=.1;else if(e.key==='+'||e.key==='=')cam.d/=1.3;else if(e.key==='-')cam.d*=1.3;else return;e.preventDefault();dirty=true});
+cv.tabIndex=0;
+
+/* ---------- cute travelling sprites ---------- */
+function legDur(a,b){const km=Math.hypot(b.xy[0]-a.xy[0],b.xy[1]-a.xy[1]),m=b.mode,c=(v,lo,hi)=>Math.max(lo,Math.min(hi,v));
+ if(m==='fly')return 9000;if(m==='rope')return 5500;if(m==='train')return c(4500+km*45,5000,11000);
+ if(m==='walk'||m==='under')return c(2600+km*8000,3200,10000);if(m==='bus')return c(4200+km*90,4500,11000);
+ if(m==='tram'||m==='sub')return c(3600+km*1500,4000,8000);if(m==='taxi')return c(3000+km*1600,3500,7500);return c(3000+km*1000,3500,8000)}
+
+let travel=null,curLeg=null;
+function pathAt(pts,t){const n=pts.length-1,f=Math.max(0,Math.min(n-1e-6,t*n)),i=Math.floor(f),k=f-i,a=pts[i],b=pts[i+1];if(!a||!b)return null;return{x:a[0]+(b[0]-a[0])*k,y:a[1]+(b[1]-a[1])*k,dx:b[0]-a[0],dy:b[1]-a[1]}}
+function rrect(g,x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()}
+function wheel(g,x,y,r){g.beginPath();g.arc(x,y,r,0,Math.PI*2);g.fillStyle='#3B2A3A';g.fill();g.beginPath();g.arc(x,y,r*.45,0,Math.PI*2);g.fillStyle='#ddd';g.fill()}
+function shadow(g,w){g.beginPath();g.ellipse(0,1,w,3,0,0,Math.PI*2);g.fillStyle='rgba(40,30,60,.22)';g.fill()}
+function person(g,x,ph,coat,hat){const b=Math.abs(Math.sin(ph))*1.6,sw=Math.sin(ph)*3;
+ g.strokeStyle='#4a3a4a';g.lineWidth=2.4;g.lineCap='round';g.beginPath();g.moveTo(x-1,-7-b);g.lineTo(x-1+sw,0);g.moveTo(x+1,-7-b);g.lineTo(x+1-sw,0);g.stroke();
+ g.fillStyle=coat;rrect(g,x-4.5,-17-b,9,11,4);g.fill();
+ g.fillStyle='#ffe2cf';g.beginPath();g.arc(x,-21-b,4.6,0,Math.PI*2);g.fill();
+ g.fillStyle=hat;g.beginPath();g.arc(x,-22.5-b,4.9,Math.PI,0);g.fill();g.beginPath();g.arc(x,-27.6-b,1.8,0,Math.PI*2);g.fillStyle='#fff';g.fill();
+ g.fillStyle='#fff';g.fillRect(x-4.5,-17-b,9,2.2)}
+function drawCouple(g,ph){shadow(g,12);person(g,-5,ph,'#DD3F62','#F7C3CF');person(g,5,ph+1.4,'#7BA7D9','#3d6fb0');
+ g.fillStyle='#DD3F62';g.beginPath();const y=-34-Math.abs(Math.sin(ph))*2;g.moveTo(0,y+4);g.bezierCurveTo(-6,y,-3,y-5,0,y-2);g.bezierCurveTo(3,y-5,6,y,0,y+4);g.fill()}
+function drawCar(g,ph,taxi){shadow(g,15);const bob=Math.sin(ph*2)*.6;g.translate(0,bob);
+ g.fillStyle=taxi?'#F6C445':'#F7C3CF';rrect(g,-15,-12,30,9,4);g.fill();g.fillStyle=taxi?'#F6C445':'#F7C3CF';rrect(g,-8,-19,15,9,4);g.fill();
+ g.fillStyle='#cfe9f7';rrect(g,-6,-17,5,5,1.5);g.fill();rrect(g,0,-17,5,5,1.5);g.fill();
+ g.fillStyle='#fff7d6';g.fillRect(12,-10,3,2.5);if(taxi){g.fillStyle='#DD3F62';rrect(g,-3,-23,6,4,1.5);g.fill()}
+ g.translate(0,-bob);wheel(g,-9,-3,3.4);wheel(g,9,-3,3.4)}
+function drawBus(g,ph){shadow(g,19);const bob=Math.sin(ph*2)*.5;g.translate(0,bob);g.fillStyle='#fff';rrect(g,-19,-21,38,17,5);g.fill();g.fillStyle='#3FA7A0';rrect(g,-19,-11,38,7,3);g.fill();
+ g.fillStyle='#cfe9f7';for(let i=0;i<4;i++){rrect(g,-15+i*8,-18,6,5,1.5);g.fill()}g.fillStyle='#ffd77a';g.fillRect(16,-9,3,2.5);g.translate(0,-bob);wheel(g,-11,-3,3.6);wheel(g,11,-3,3.6)}
+function drawTram(g,ph){shadow(g,17);g.strokeStyle='#4a3a4a';g.lineWidth=1.5;g.beginPath();g.moveTo(-4,-20);g.lineTo(2,-27);g.lineTo(8,-20);g.stroke();
+ g.fillStyle='#f6efe0';rrect(g,-17,-20,34,16,4);g.fill();g.fillStyle='#2e8b57';rrect(g,-17,-10,34,6,3);g.fill();g.fillStyle='#cfe9f7';for(let i=0;i<4;i++){rrect(g,-14+i*7.5,-17,5.5,5,1.5);g.fill()}
+ wheel(g,-10,-3,2.8);wheel(g,10,-3,2.8)}
+function drawSub(g){shadow(g,17);g.fillStyle='#dfe5ec';rrect(g,-17,-19,34,15,4);g.fill();g.fillStyle='#3FA7A0';g.fillRect(-17,-10,34,3);g.fillStyle='#cfe9f7';for(let i=0;i<4;i++){rrect(g,-14+i*7.5,-16,5.5,5,1.5);g.fill()}wheel(g,-10,-3,2.6);wheel(g,10,-3,2.6)}
+function trainCar(g,nose){g.fillStyle='#fff';if(nose){g.beginPath();g.moveTo(-14,-16);g.lineTo(6,-16);g.quadraticCurveTo(16,-15,17,-5);g.lineTo(-14,-5);g.closePath();g.fill()}else{rrect(g,-14,-16,28,11,3);g.fill()}
+ g.fillStyle='#3FA7A0';g.fillRect(-14,-9,nose?30:28,2.5);g.fillStyle='#9A5BD1';g.fillRect(-14,-7,nose?29:28,1.2);g.fillStyle='#cfe9f7';for(let i=0;i<3;i++){rrect(g,-11+i*7,-14,5,3.5,1);g.fill()}
+ if(nose){g.fillStyle='#3B2A3A';g.beginPath();g.moveTo(8,-14.5);g.quadraticCurveTo(13,-13,14,-9);g.lineTo(8,-9);g.closePath();g.fill()}wheel(g,-8,-4,2.2);wheel(g,8,-4,2.2)}
+function drawGondola(g,ph){const sw=Math.sin(ph)*.12;g.rotate(sw);g.strokeStyle='#4a3a4a';g.lineWidth=1.6;g.beginPath();g.moveTo(0,0);g.lineTo(0,9);g.stroke();
+ g.fillStyle='#DD3F62';rrect(g,-10,9,20,15,4);g.fill();g.fillStyle='#cfe9f7';rrect(g,-7,12,14,6,2);g.fill();g.fillStyle='#fff';g.fillRect(-10,20,20,2)}
+function drawPlane(g){g.fillStyle='#fff';g.beginPath();g.ellipse(0,-10,17,4.5,0,0,Math.PI*2);g.fill();g.fillStyle='#F7C3CF';g.beginPath();g.moveTo(-4,-10);g.lineTo(-12,4);g.lineTo(-7,4);g.lineTo(5,-10);g.fill();
+ g.beginPath();g.moveTo(-13,-12);g.lineTo(-18,-22);g.lineTo(-14,-22);g.lineTo(-8,-12);g.fillStyle='#DD3F62';g.fill();g.fillStyle='#cfe9f7';for(let i=0;i<4;i++){g.beginPath();g.arc(-2+i*4,-11,1.2,0,Math.PI*2);g.fill()}}
+function drawVehicle(pts,t,mode,tm,big){const g=ctx,p=pathAt(pts,t);if(!p)return;const sc=(W<600?1.1:1.35)*(big?1.4:.85),right=p.dx>=0;let ang=Math.atan2(p.dy,p.dx);
+ if(mode==='train'){for(let c=2;c>=0;c--){const q=pathAt(pts,Math.max(0,t-c*.035*(right?1:1)));if(!q)continue;let a=Math.atan2(q.dy,q.dx);g.save();g.translate(q.x,q.y);g.scale(sc,sc);g.rotate(right?a:a-Math.PI);if(!right)g.scale(-1,1);if(!right)g.rotate(0);trainCar(g,c===0);g.restore()}return}
+ g.save();g.translate(p.x,p.y);g.scale(sc,sc);
+ if(mode==='fly'){g.rotate(right?ang:ang-Math.PI);if(!right)g.scale(-1,1);drawPlane(g)}
+ else if(mode==='rope'){drawGondola(g,tm*3)}
+ else{let a=right?ang:ang-Math.PI;a=Math.max(-.35,Math.min(.35,a));g.rotate(a);if(!right)g.scale(-1,1);const ph=tm*9;
+  if(mode==='walk'||mode==='under')drawCouple(g,ph);else if(mode==='taxi')drawCar(g,ph,true);else if(mode==='bus')drawBus(g,ph);else if(mode==='tram')drawTram(g,ph);else if(mode==='sub')drawSub(g);else drawCar(g,ph,false)}
+ g.restore()}
+
+/* ---------- cute decorations ---------- */
+const IC={
+ brick(g){g.fillStyle='#c0604b';rrect(g,-16,-20,32,20,2);g.fill();g.fillStyle='#7d4a52';g.beginPath();g.moveTo(-18,-20);g.lineTo(0,-28);g.lineTo(18,-20);g.fill();g.fillStyle='#fff';g.fillRect(-18,-22,36,2.5);g.fillStyle='#f3d9a8';g.beginPath();g.arc(0,-6,5,Math.PI,0);g.lineTo(5,0);g.lineTo(-5,0);g.fill();g.fillStyle='#f6e1b8';g.fillRect(-12,-15,5,5);g.fillRect(7,-15,5,5)},
+ church(g){g.fillStyle='#fff';rrect(g,-10,-18,20,18,2);g.fill();g.strokeStyle='#e5dbe3';g.lineWidth=1;g.stroke();g.fillStyle='#4fa38f';g.beginPath();g.arc(0,-22,6,Math.PI,0);g.quadraticCurveTo(6,-18,0,-18);g.quadraticCurveTo(-6,-18,-6,-22);g.fill();g.strokeStyle='#e2a42b';g.lineWidth=1.6;g.beginPath();g.moveTo(0,-28);g.lineTo(0,-36);g.moveTo(-3,-33);g.lineTo(3,-33);g.stroke();g.fillStyle='#cfe9f7';rrect(g,-3,-12,6,8,3);g.fill()},
+ lamp(g){g.strokeStyle='#4a3a4a';g.lineWidth=2;g.beginPath();g.moveTo(0,0);g.lineTo(0,-26);g.stroke();g.fillStyle='#ffd77a';g.beginPath();g.arc(0,-29,5,0,Math.PI*2);g.fill();g.fillStyle='rgba(255,215,122,.3)';g.beginPath();g.arc(0,-29,10,0,Math.PI*2);g.fill();g.fillStyle='#fff';g.beginPath();g.ellipse(0,-34,6,2.2,0,0,Math.PI*2);g.fill()},
+ nightview(g){g.fillStyle='#2a2f55';rrect(g,-18,-26,36,26,9);g.fill();const c=['#ffd77a','#fff','#ffb3c4'];for(let i=0;i<16;i++){g.fillStyle=c[i%3];g.beginPath();g.arc(-13+(i*7)%27,-6-((i*5)%14),1.4,0,Math.PI*2);g.fill()}g.fillStyle='#DD3F62';g.beginPath();g.moveTo(0,-16);g.bezierCurveTo(-5,-21,-2,-25,0,-22);g.bezierCurveTo(2,-25,5,-21,0,-16);g.fill()},
+ donburi(g){g.fillStyle='#f3833f';g.beginPath();g.ellipse(-5,-14,6,3,0,0,Math.PI*2);g.fill();g.fillStyle='#ffd26a';g.beginPath();g.ellipse(4,-15,5,3,0,0,Math.PI*2);g.fill();for(let i=0;i<7;i++){g.fillStyle='#ff6b4a';g.beginPath();g.arc(-9+i*3,-11.5-(i%2),1.6,0,Math.PI*2);g.fill()}g.fillStyle='#ffb3a7';g.beginPath();g.ellipse(9,-12,4,2,.4,0,Math.PI*2);g.fill();
+  g.fillStyle='#3d5aa0';g.beginPath();g.moveTo(-15,-11);g.quadraticCurveTo(0,8,15,-11);g.closePath();g.fill();g.fillStyle='#fff';g.fillRect(-15,-12,30,2);g.fillStyle='#fff';g.beginPath();g.arc(-6,-4,1.5,0,Math.PI*2);g.arc(5,-4,1.5,0,Math.PI*2);g.fill()},
+ squid(g){g.fillStyle='#ffd9e2';g.beginPath();g.moveTo(0,-34);g.lineTo(-9,-20);g.lineTo(9,-20);g.fill();rrect(g,-7,-22,14,12,5);g.fill();g.strokeStyle='#ffb3c4';g.lineWidth=2.4;g.lineCap='round';for(let i=0;i<5;i++){const x=-6+i*3;g.beginPath();g.moveTo(x,-11);g.quadraticCurveTo(x+2,-5,x-1,0);g.stroke()}g.fillStyle='#3B2A3A';g.beginPath();g.arc(-3,-16,1.3,0,Math.PI*2);g.arc(3,-16,1.3,0,Math.PI*2);g.fill()},
+ tower(g){g.fillStyle='#f2f4f8';g.beginPath();g.moveTo(-3,0);g.lineTo(-2,-26);g.lineTo(2,-26);g.lineTo(3,0);g.fill();g.fillStyle='#cfe0f2';rrect(g,-8,-34,16,9,3);g.fill();g.fillStyle='#7ba7d9';g.fillRect(-7,-31,14,2.5);g.fillStyle='#fff';g.beginPath();g.moveTo(-5,-34);g.lineTo(0,-39);g.lineTo(5,-34);g.fill()},
+ star(g){g.fillStyle='rgba(255,215,122,.35)';g.beginPath();g.arc(0,-14,14,0,Math.PI*2);g.fill();g.fillStyle='#ffd23f';g.beginPath();for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,r=i%2?5:11;g.lineTo(Math.cos(a)*r,-14+Math.sin(a)*r)}g.closePath();g.fill();g.strokeStyle='#fff';g.lineWidth=1.5;g.stroke()},
+ onsen(g){g.fillStyle='#DD3F62';g.beginPath();g.ellipse(0,-5,13,5,0,0,Math.PI*2);g.fill();g.fillStyle='#9fd3ea';g.beginPath();g.ellipse(0,-6,10,3,0,0,Math.PI*2);g.fill();g.strokeStyle='#DD3F62';g.lineWidth=2.6;g.lineCap='round';for(const x of [-6,0,6]){g.beginPath();g.moveTo(x,-12);g.bezierCurveTo(x-4,-17,x+4,-20,x,-26);g.stroke()}},
+ oni(g){g.fillStyle='#f3f1e6';g.beginPath();g.moveTo(-9,-22);g.lineTo(-6,-32);g.lineTo(-3,-23);g.moveTo(9,-22);g.lineTo(6,-32);g.lineTo(3,-23);g.fill();g.fillStyle='#e8484f';g.beginPath();g.arc(0,-13,12,0,Math.PI*2);g.fill();g.fillStyle='#3B2A3A';g.beginPath();g.arc(0,-23,8,Math.PI,0);g.fill();
+  g.fillStyle='#fff';g.beginPath();g.arc(-4,-14,2.6,0,Math.PI*2);g.arc(4,-14,2.6,0,Math.PI*2);g.fill();g.fillStyle='#3B2A3A';g.beginPath();g.arc(-4,-14,1.3,0,Math.PI*2);g.arc(4,-14,1.3,0,Math.PI*2);g.fill();g.strokeStyle='#3B2A3A';g.lineWidth=1.5;g.beginPath();g.arc(0,-8,3,.2,Math.PI-.2);g.stroke();g.fillStyle='#ffb3c4';g.beginPath();g.arc(-8,-10,2,0,Math.PI*2);g.arc(8,-10,2,0,Math.PI*2);g.fill()},
+ tvtower(g){g.strokeStyle='#e0573a';g.lineWidth=2.2;g.beginPath();g.moveTo(-9,0);g.lineTo(-2,-30);g.moveTo(9,0);g.lineTo(2,-30);g.moveTo(-7,-8);g.lineTo(7,-8);g.moveTo(-5,-17);g.lineTo(5,-17);g.stroke();g.fillStyle='#e0573a';rrect(g,-6,-25,12,5,1.5);g.fill();g.fillStyle='#fff';g.fillRect(-4,-24,8,2.6);g.strokeStyle='#e0573a';g.lineWidth=1.6;g.beginPath();g.moveTo(0,-30);g.lineTo(0,-40);g.stroke()},
+ snowman(g){g.fillStyle='#fff';g.beginPath();g.arc(0,-8,8,0,Math.PI*2);g.fill();g.beginPath();g.arc(0,-20,6,0,Math.PI*2);g.fill();g.fillStyle='#DD3F62';g.fillRect(-6,-15,12,2.6);g.fillStyle='#3B2A3A';g.beginPath();g.arc(-2,-21,1,0,Math.PI*2);g.arc(2,-21,1,0,Math.PI*2);g.fill();g.fillStyle='#f59a5b';g.beginPath();g.moveTo(0,-19.5);g.lineTo(4,-18.5);g.lineTo(0,-17.5);g.fill();g.fillStyle='#7ba7d9';g.beginPath();g.arc(0,-25,5,Math.PI,0);g.fill()},
+ tanuki(g){g.fillStyle='#a77b5a';g.beginPath();g.arc(-7,-22,3.5,0,Math.PI*2);g.arc(7,-22,3.5,0,Math.PI*2);g.fill();g.beginPath();g.ellipse(0,-8,10,8,0,0,Math.PI*2);g.fill();g.beginPath();g.arc(0,-16,9,0,Math.PI*2);g.fill();g.fillStyle='#5a4236';g.beginPath();g.ellipse(-4,-16,3.2,2.4,0,0,Math.PI*2);g.ellipse(4,-16,3.2,2.4,0,0,Math.PI*2);g.fill();g.fillStyle='#fff';g.beginPath();g.arc(-4,-16.5,1,0,Math.PI*2);g.arc(4,-16.5,1,0,Math.PI*2);g.fill();g.fillStyle='#f3e3d2';g.beginPath();g.ellipse(0,-11,4,3,0,0,Math.PI*2);g.fill();g.fillStyle='#3B2A3A';g.beginPath();g.arc(0,-12.5,1.3,0,Math.PI*2);g.fill()},
+ ramen(g){g.strokeStyle='#c98b4f';g.lineWidth=1.8;g.beginPath();g.moveTo(4,-26);g.lineTo(14,-8);g.moveTo(8,-27);g.lineTo(16,-10);g.stroke();g.fillStyle='#f2c46d';g.beginPath();g.ellipse(0,-12,13,3.5,0,0,Math.PI*2);g.fill();g.strokeStyle='#ffe7a0';g.lineWidth=1.2;for(let i=0;i<4;i++){g.beginPath();g.moveTo(-10+i*3,-12);g.quadraticCurveTo(-8+i*3,-14,-6+i*3,-12);g.stroke()}g.fillStyle='#fff';g.beginPath();g.arc(5,-13,3,0,Math.PI*2);g.fill();g.fillStyle='#ffc43d';g.beginPath();g.arc(5,-13,1.5,0,Math.PI*2);g.fill();g.fillStyle='#fff';g.beginPath();g.arc(-5,-13,2.4,0,Math.PI*2);g.fill();g.strokeStyle='#ff7aa0';g.lineWidth=.9;g.beginPath();g.arc(-5,-13,1.3,0,5);g.stroke();
+  g.fillStyle='#DD3F62';g.beginPath();g.moveTo(-14,-11);g.quadraticCurveTo(0,6,14,-11);g.closePath();g.fill();g.fillStyle='#fff';g.fillRect(-8,-6,16,1.5)},
+ softcream(g){g.fillStyle='#e8b26a';g.beginPath();g.moveTo(-5,-14);g.lineTo(0,0);g.lineTo(5,-14);g.fill();g.fillStyle='#fffaf0';g.beginPath();g.ellipse(0,-16,7,4,0,0,Math.PI*2);g.ellipse(0,-21,5.5,3.4,0,0,Math.PI*2);g.ellipse(0,-25,3.6,2.6,0,0,Math.PI*2);g.fill();g.beginPath();g.moveTo(-1,-27);g.quadraticCurveTo(0,-31,2,-30);g.lineTo(0,-26);g.fill()},
+ gift(g){g.fillStyle='#fff';rrect(g,-12,-16,24,16,2);g.fill();g.fillStyle='#7ba7d9';g.fillRect(-12,-16,24,4);g.fillStyle='#DD3F62';g.fillRect(-2,-16,4,16);g.beginPath();g.ellipse(-5,-19,5,3,-.4,0,Math.PI*2);g.ellipse(5,-19,5,3,.4,0,Math.PI*2);g.fill()},
+ station(g){g.fillStyle='#fff7ee';rrect(g,-15,-16,30,16,2);g.fill();g.fillStyle='#7ba7d9';g.beginPath();g.moveTo(-17,-16);g.lineTo(0,-24);g.lineTo(17,-16);g.fill();g.fillStyle='#fff';g.beginPath();g.arc(0,-19,3,0,Math.PI*2);g.fill();g.strokeStyle='#3B2A3A';g.lineWidth=.8;g.beginPath();g.moveTo(0,-19);g.lineTo(0,-21);g.moveTo(0,-19);g.lineTo(1.5,-19);g.stroke();g.fillStyle='#cfe9f7';g.fillRect(-11,-11,6,6);g.fillRect(5,-11,6,6);g.fillStyle='#c98b4f';g.fillRect(-3,-9,6,9)},
+ hotel(g){g.fillStyle='#fff2f4';rrect(g,-13,-26,26,26,3);g.fill();g.fillStyle='#F7C3CF';g.fillRect(-13,-28,26,4);g.fillStyle='#cfe9f7';for(let r=0;r<3;r++)for(let c=0;c<3;c++)g.fillRect(-9+c*7,-21+r*6,4,3.5);g.fillStyle='#DD3F62';g.beginPath();g.moveTo(0,-31);g.bezierCurveTo(-5,-35,-3,-40,0,-37);g.bezierCurveTo(3,-40,5,-35,0,-31);g.fill()},
+ mountain(g){g.fillStyle='#e7d6e6';g.beginPath();g.moveTo(-20,0);g.quadraticCurveTo(-6,-30,0,-32);g.quadraticCurveTo(6,-30,20,0);g.closePath();g.fill();g.fillStyle='#fff';g.beginPath();g.moveTo(-8.5,-19);g.quadraticCurveTo(-4,-30,0,-32);g.quadraticCurveTo(4,-30,8.5,-19);g.lineTo(4,-21);g.lineTo(0,-17);g.lineTo(-4,-21);g.closePath();g.fill();g.fillStyle='rgba(154,91,209,.12)';g.beginPath();g.moveTo(0,-32);g.quadraticCurveTo(6,-30,20,0);g.lineTo(4,0);g.closePath();g.fill()},
+ tree(g){g.fillStyle='#5e9c7f';g.beginPath();g.moveTo(0,-30);g.lineTo(-10,-12);g.lineTo(10,-12);g.fill();g.beginPath();g.moveTo(0,-22);g.lineTo(-12,-3);g.lineTo(12,-3);g.fill();g.fillStyle='#fff';g.beginPath();g.moveTo(0,-30);g.lineTo(-5,-21);g.quadraticCurveTo(0,-19,5,-21);g.fill();g.beginPath();g.moveTo(-8,-12);g.quadraticCurveTo(0,-9,8,-12);g.lineTo(6,-15);g.quadraticCurveTo(0,-12,-6,-15);g.fill();g.fillStyle='#8a5a44';g.fillRect(-2,-3,4,3)},
+ fox(g){g.fillStyle='#f08a4b';g.beginPath();g.ellipse(8,-6,7,4,-.5,0,Math.PI*2);g.fill();g.fillStyle='#fff';g.beginPath();g.arc(13,-9,2.6,0,Math.PI*2);g.fill();g.fillStyle='#f08a4b';g.beginPath();g.ellipse(0,-8,6,8,0,0,Math.PI*2);g.fill();g.beginPath();g.arc(0,-19,6,0,Math.PI*2);g.fill();g.beginPath();g.moveTo(-6,-21);g.lineTo(-5,-29);g.lineTo(-1,-24);g.moveTo(6,-21);g.lineTo(5,-29);g.lineTo(1,-24);g.fill();
+  g.fillStyle='#fff';g.beginPath();g.ellipse(0,-16,4,2.6,0,0,Math.PI*2);g.ellipse(0,-6,3.4,5,0,0,Math.PI*2);g.fill();g.fillStyle='#3B2A3A';g.beginPath();g.arc(-2.4,-20,1,0,Math.PI*2);g.arc(2.4,-20,1,0,Math.PI*2);g.arc(0,-17,1,0,Math.PI*2);g.fill()},
+ tram(g){drawTram(g,0)},gondola(g){g.strokeStyle='#4a3a4a';g.lineWidth=1.4;g.beginPath();g.moveTo(-16,-36);g.lineTo(16,-30);g.stroke();g.translate(0,-33);drawGondola(g,0)},
+};
+const DECO={hst:['station'],hst2:['station'],ctm:['hotel'],mjk:['brick'],knm:['brick'],hmz:['lamp'],mtm:['church'],rpw:['gondola'],mth:['nightview'],jjg:['tram'],asi:['donburi','squid'],gtw:['tower'],gpk:['star'],gdn:['ramen'],nst:['station'],tkm:['hotel','onsen'],jgk:['oni','onsen'],mgw:['hotel'],sst:['softcream'],odr:['snowman'],tnk:['tanuki'],tvt:['tvtower'],ssk:['ramen'],cts:['gift']};
+const EMB=[[140.735,41.79,['squid','star']],[141.147,42.50,['oni','onsen']],[141.35,43.07,['tvtower','ramen']],[141.68,42.79,['gift']]].map(e=>({xy:P(e[0],e[1]),ic:e[2]}));
+const SCAT=[];{let sd=23;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647,TY=['tree','tree','tree','snowman','fox'];
+ const far=(x,y,r)=>S.every(s=>Math.hypot(s.xy[0]-x,s.xy[1]-y)>r);
+ let n=0;while(n<48){const x=-120+rnd()*180,y=-110+rnd()*205;if(!inPoly([x,y],COAST)||!far(x,y,9))continue;SCAT.push({xy:[x,y],w:3.2+rnd()*1.5,t:TY[Math.floor(rnd()*5)]});n++}
+ for(const c of [[140.725,41.776,2.2],[140.752,41.795,1.2],[141.147,42.497,.5],[141.352,43.064,1.6]]){const p=P(c[0],c[1]);let k=0,tries=0;while(k<16&&tries++<400){const x=p[0]+(rnd()-.5)*2*c[2],y=p[1]+(rnd()-.5)*2*c[2];if(hgt(x,y)<.005||!far(x,y,.12))continue;SCAT.push({xy:[x,y],w:.07+rnd()*.03,t:TY[Math.floor(rnd()*5)]});k++}}}
+for(const m of [[140.7046,41.7590,1.6],[140.811,42.827,9],[140.677,42.063,8],[140.839,42.544,5],[141.377,42.690,5],[141.285,42.793,5],[141.196,43.079,5],[141.13,42.95,7],[140.33,42.42,7],[141.166,41.805,4.5]])SCAT.push({xy:P(m[0],m[1]),w:m[2],t:'mountain',big:1});
+const uniqDeco=()=>{const seen=new Set(),o=[];for(const s of S){const k=DECO[s.id]||DECO[s.id.replace(/\d+$/,'')];if(!k)continue;const key=s.lon+','+s.lat;if(seen.has(key))continue;seen.add(key);o.push({s,ic:k})}return o};
+const DECO_LIST=uniqDeco();
+function drawIcon(name,x,y,sc){const f=IC[name];if(!f)return;const g=ctx;g.save();g.translate(x,y);g.scale(sc,sc);g.beginPath();g.ellipse(0,0,11,3,0,0,Math.PI*2);g.fillStyle='rgba(40,30,60,.16)';g.fill();f(g);g.restore()}
+function drawDecor(){const ex=exag(),items=[];
+ if(cam.d<=30)for(const o of DECO_LIST){const p=proj(o.s.xy[0],o.s.xy[1],Math.max(hgt(o.s.xy[0],o.s.xy[1]),.012)*ex);if(!p)continue;items.push({p,ic:o.ic,sc:(W<600?.85:1.05)*(cam.d<6?1.15:.9),dx:30})}
+ items.sort((a,b)=>b.p[2]-a.p[2]);
+ for(const it of items){it.ic.forEach((n,i)=>drawIcon(n,it.p[0]+it.dx+i*30*it.sc,it.p[1]+(it.dx?-2:0),it.sc))}}
+
+/* ---------- boot ---------- */
+renderAll();selectMapDay(0);
+anim=null;Object.assign(cam,fit(S.filter(s=>s.kind!=='virt'),1.25));
+startDb();
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script>
+</body>
+</html>
