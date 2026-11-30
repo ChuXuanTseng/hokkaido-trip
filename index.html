@@ -817,7 +817,7 @@ function drawDecor(){const ex=exag(),items=[];
 renderAll();selectMapDay(0);
 anim=null;Object.assign(cam,fit(S.filter(s=>s.kind!=='virt'),1.25));
 startDb();
-if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});
 }
 </script>
 </body>
