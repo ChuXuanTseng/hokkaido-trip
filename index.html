@@ -685,7 +685,7 @@ function drawOverlay(now){const g=ctx;g.setTransform(DPR,0,0,DPR,0,0);g.clearRec
  const pinOne=(px,py,bx,by,list,isSel)=>{const s=list[0];
   g.fillStyle='rgba(40,30,60,.25)';g.beginPath();g.ellipse(bx,by,7,3,0,0,Math.PI*2);g.fill();
   g.strokeStyle=night?'#ffffffaa':'#3B2A3A88';g.lineWidth=2;g.beginPath();g.moveTo(bx,by);g.lineTo(px,py+(list.length>1?11:12));g.stroke();
-  const y=py,r=isSel?15:12,nums=mapDay?list.map(x=>dayStops.indexOf(x)+1).filter(n=>n>0):[];
+  const y=py,r=isSel?15:12;let nums=mapDay?list.map(x=>dayStops.indexOf(x)+1).filter(n=>n>0):[];if(playing&&nums.length>1){const got=nums.filter(n=>n-1<=playReach);nums=[got.length?Math.max(...got):Math.min(...nums)]}
   g.font='700 12px "Noto Sans TC",sans-serif';g.textAlign='center';g.textBaseline='middle';
   const col=isSel?'#DD3F62':(s.kind==='hotel'?'#9A5BD1':DAYCOL[s.day-1]);
   if(nums.length>1){const t=nums.join('・'),w=Math.max(g.measureText(t).width+16,r*2),h=r*2;g.beginPath();rrect(g,px-w/2,y-h/2,w,h,h/2);g.fillStyle=col;g.fill();g.lineWidth=3;g.strokeStyle='#fff';g.stroke();g.fillStyle='#fff';g.fillText(t,px,y+1)}
@@ -699,7 +699,7 @@ function drawOverlay(now){const g=ctx;g.setTransform(DPR,0,0,DPR,0,0);g.clearRec
   if(s.kind==='virt'){if(!mapDay)continue;label(p[0],p[1]-8,s.day===1?'從台灣出發':'飛回台灣','#2F7FD1',rects,true);continue}
   const k=s.lon+','+s.lat;let u=mapDay?subs.find(v=>v.k===k):null;if(!u){u={k,p,list:[],z:p[2]};subs.push(u)}u.list.push(s)}
  g.font='700 12px "Noto Sans TC",sans-serif';
- for(const u of subs){u.list.sort((a,b)=>dayStops.indexOf(a)-dayStops.indexOf(b));const n=u.list.length;u.w=n>1&&mapDay?Math.max(g.measureText(u.list.map(x=>dayStops.indexOf(x)+1).join('・')).width+16,24):28;u.x=u.p[0];u.y=u.p[1]-26}
+ for(const u of subs){u.list.sort((a,b)=>dayStops.indexOf(a)-dayStops.indexOf(b));const n=u.list.length;u.w=n>1&&mapDay&&!playing?Math.max(g.measureText(u.list.map(x=>dayStops.indexOf(x)+1).join('・')).width+16,24):28;u.x=u.p[0];u.y=u.p[1]-26}
  if(mapDay)for(let it=0;it<40;it++){let moved=false;for(let i=0;i<subs.length;i++)for(let j=i+1;j<subs.length;j++){const A=subs[i],B=subs[j];if(Math.abs(A.y-B.y)>28)continue;const need=(A.w+B.w)/2+6,dx=B.x-A.x;if(Math.abs(dx)<need){const push=(need-Math.abs(dx))/2,sg=dx>0||(dx===0&&A.p[0]<=B.p[0])?1:-1;A.x-=push*sg;B.x+=push*sg;moved=true}}for(const u of subs)if(u.p[0]>0&&u.p[0]<W)u.x=Math.max(u.w/2+6,Math.min(W-64-u.w/2,u.x));if(!moved)break}
  for(const u of subs)pinOne(u.x,u.y,u.p[0],u.p[1],u.list,!!(sel&&u.list.includes(sel)));
  if(typeof drawVehicle==='function'){if(travel){const k=Math.min(1,(now-travel.st)/travel.dur),e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2,v=vlist.find(v=>v.L.a===travel.a&&v.L.b===travel.b);if(v)drawVehicle(v.pts,e,travel.b.mode,tm,true)}
@@ -743,15 +743,15 @@ function renderSlist(){if(!mapDay){slist.innerHTML=`<h3>七天的路線</h3><ol>
 slist.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.day){selectMapDay(+b.dataset.day,true);return}const s=S.find(x=>x.id===b.dataset.id);if(s)focusStop(s)});
 function focusStop(s,cb,dur){sel=s;showCap(s);renderSlist();const d=s.day===mapDay&&cam.d>40&&!cb?6:Math.min(cam.d,s.kind==='virt'?200:3.2);flyTo({tx:s.xy[0],ty:s.xy[1]-d*.1,d:Math.max(1.4,d)},dur||1300,cb)}
 function showCap(s){cap.innerHTML=`<small>Day ${s.day} · ${s.t||''}${s.mode?' · '+MODES[s.mode]:''}</small><b>${esc(s.name)}</b>${s.note?`<p>${esc(s.note)}</p>`:''}${s.kind!=='virt'?`<p><a href="${gmUrl(s)}" target="_blank" rel="noopener">在 Google 地圖開啟 ↗</a></p>`:''}`;cap.classList.add('show')}
-let playing=false;const playB=document.getElementById('play');
-function stopPlay(){playing=false;travel=null;curLeg=null;cap.classList.remove('mini');playB.textContent='▶ 播放這一天'}
+let playing=false,playReach=-1;const playB=document.getElementById('play');
+function stopPlay(){playing=false;playReach=-1;travel=null;curLeg=null;cap.classList.remove('mini');playB.textContent='▶ 播放這一天'}
 playB.addEventListener('click',()=>{if(playing){stopPlay();return}if(!mapDay)return;playing=true;cap.classList.add('mini');playB.textContent='■ 停止';const st=S.filter(s=>s.day===mapDay);let i=0;
  const step=()=>{if(!playing)return;if(i>=st.length){stopPlay();cap.classList.remove('show');sel=null;renderSlist();flyTo(fit(st.filter(s=>s.kind!=='virt')),1600);return}const s=st[i],pv=st[i-1];i++;
-  if(!pv){sel=s.kind==='virt'?null:s;showCap(s);renderSlist();flyTo(safeFit({tx:s.xy[0],ty:s.xy[1],d:s.kind==='virt'?260:2.5},()=>[[s.xy[0],s.xy[1],0]]),1300,()=>setTimeout(step,800));return}
+  if(!pv){sel=s.kind==='virt'?null:s;if(s.kind!=='virt')playReach=Math.max(playReach,S.filter(x=>x.day===mapDay&&x.kind!=='virt').indexOf(s));showCap(s);renderSlist();flyTo(safeFit({tx:s.xy[0],ty:s.xy[1],d:s.kind==='virt'?260:2.5},()=>[[s.xy[0],s.xy[1],0]]),1300,()=>setTimeout(step,800));return}
   const L=Math.hypot(s.xy[0]-pv.xy[0],s.xy[1]-pv.xy[1]),d=Math.max(1.6,Math.min(L*1.6+.9,280));
   curLeg={a:pv,b:s,d:s.day,pending:true};travel=null;sel=null;showCap(s);renderSlist();
   flyTo(safeFit({tx:(s.xy[0]+pv.xy[0])/2,ty:(s.xy[1]+pv.xy[1])/2-d*.08,d},()=>legPts(pv,s)),1500,()=>{if(!playing)return;const D=legDur(pv,s);if(curLeg)curLeg.pending=false;travel=reduce?null:{a:pv,b:s,st:performance.now(),dur:D};
-   setTimeout(()=>{if(!playing)return;travel=null;sel=s.kind==='virt'?null:s;renderSlist();dirty=true;setTimeout(step,1200)},reduce?700:D)})};step()});
+   setTimeout(()=>{if(!playing)return;travel=null;sel=s.kind==='virt'?null:s;if(s.kind!=='virt')playReach=Math.max(playReach,S.filter(x=>x.day===mapDay&&x.kind!=='virt').indexOf(s));renderSlist();dirty=true;setTimeout(step,1200)},reduce?700:D)})};step()});
 document.getElementById('night').addEventListener('click',e=>{night=!night;e.currentTarget.classList.toggle('on',night);box.classList.toggle('night',night);dirty=true});
 document.getElementById('night').classList.toggle('on',night);box.classList.toggle('night',night);
 document.getElementById('zin').onclick=()=>flyTo({d:cam.d/1.8},500);
@@ -869,7 +869,7 @@ renderAll();selectMapDay(0);
 anim=null;Object.assign(cam,fit(S,1.3));
 startDb();
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});
-const BUILD='20261201005949';
+const BUILD='20261201010412';
 {const ub=document.getElementById('upd'),go=v=>{try{sessionStorage.setItem('hk_upd',v)}catch(e){}location.replace(location.pathname+'?v='+encodeURIComponent(v)+location.hash)};let nv=null;
  ub.onclick=()=>{if(nv)go(nv)};
  async function chkUpd(){if(location.protocol!=='https:'||document.visibilityState!=='visible')return;try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const j=await r.json();if(!j.v||j.v===BUILD)return;nv=j.v;
