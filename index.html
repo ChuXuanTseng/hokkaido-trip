@@ -304,7 +304,7 @@ footer p{color:light-dark(#7b4456,#f1c4d1)}
   <p class="src">日照時刻參考：<a href="https://www.surf-life.blue/sunrisesunset/北海道/函館市/201602/">函館日出日落表（同曆年份）</a>、<a href="https://eco.mtk.nao.ac.jp/koyomi/dni/2027/s0002.html">國立天文台 札幌 2027/2</a>；點燈：<a href="https://weathernews.jp/illumi/spot/1002016/?fm=pref">五稜星の夢 2026/12/1–2027/2/28</a>；<a href="https://www.tv-tower.co.jp/">札幌電視塔</a>。</p>
 </div></section>
 
-<div class="modal" id="cfm" hidden role="dialog" aria-modal="true" aria-labelledby="cfmT"><form id="cf"><h3 id="cfmT">確定已確認了嗎？</h3><p class="small" id="cfmX"></p><p class="small">按確定之後，這則會移到「已確認」。</p><div class="row"><button type="button" class="btn" id="cfNo">先不要</button><button type="submit" class="btn p" id="cfYes">確定已確認</button></div></form></div>
+<div class="modal" id="cfm" hidden role="dialog" aria-modal="true" aria-labelledby="cfmT"><form id="cf"><h3 id="cfmT">確定已確認了嗎？</h3><p class="small" id="cfmX"></p><p class="small" id="cfmS">按確定之後，這則會移到「已確認」。</p><div class="row"><button type="button" class="btn" id="cfNo">先不要</button><button type="submit" class="btn p" id="cfYes">確定已確認</button></div></form></div>
 <div class="modal" id="login" hidden><form id="lf"><h3>登入後就能編輯</h3><p class="small">用建立好的 Email 和密碼登入，登入後會一直保持。</p>
 <input type="email" id="le" autocomplete="username" placeholder="Email" required><input type="password" id="lp" autocomplete="current-password" placeholder="密碼" required>
 <p class="small" id="lmsg" role="alert"></p><div class="row"><button type="button" class="btn" id="lc">取消</button><button class="btn p" type="submit">登入</button></div></form></div>
@@ -516,13 +516,16 @@ function renderNotes(){
 nfilt.addEventListener('click',e=>{const b=e.target.closest('button');if(b){nf=b.dataset.c;renderNotes()}});
 ngrid.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const card=b.closest('.note'),id=card.dataset.id,n=items.find(x=>x.id===id);if(!n)return;
  if(b.dataset.a==='tog'){if(n.done)patchItem(id,{done:false});else askConfirm(n)}
- else if(b.dataset.a==='del'){if(b.dataset.sure){delItem(id)}else{b.dataset.sure=1;b.textContent='確定刪除？';setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent='刪除'}},3000)}}
+ else if(b.dataset.a==='del')askDelete(n);
  else if(b.dataset.a==='edit'){const tx=card.querySelector('.tx');const ta=document.createElement('textarea');ta.value=n.text;ta.maxLength=300;tx.replaceWith(ta);ta.focus();b.textContent='儲存';b.dataset.a='save'}
  else if(b.dataset.a==='save'){const ta=card.querySelector('textarea');const v=ta.value.trim();if(v&&v!==n.text)patchItem(id,{text:v});else renderNotes()}});
 const cfm=document.getElementById('cfm');let cfmId=null;
-function askConfirm(n){if(readOnly){openLogin();return}cfmId=n.id;document.getElementById('cfmX').textContent=n.text;cfm.hidden=false;document.getElementById('cfNo').focus()}
+let cfmAct=null;
+function openCfm(n,title,sub,yes,act){if(readOnly){openLogin();return}cfmId=n.id;cfmAct=act;document.getElementById('cfmT').textContent=title;document.getElementById('cfmS').textContent=sub;document.getElementById('cfYes').textContent=yes;document.getElementById('cfmX').textContent=n.text;cfm.hidden=false;document.getElementById('cfNo').focus()}
+function askConfirm(n){openCfm(n,'確定已確認了嗎？','按確定之後，這則會移到「已確認」。','確定已確認',id=>patchItem(id,{done:true}))}
+function askDelete(n){openCfm(n,'確定要刪除嗎？','刪除之後兩個人的手機都會消失，沒辦法復原。','確定刪除',id=>delItem(id))}
 function closeCfm(){cfm.hidden=true;cfmId=null}
-document.getElementById('cf').addEventListener('submit',e=>{e.preventDefault();const id=cfmId;closeCfm();if(id)patchItem(id,{done:true})});
+document.getElementById('cf').addEventListener('submit',e=>{e.preventDefault();const id=cfmId,act=cfmAct;closeCfm();if(id&&act)act(id)});
 document.getElementById('cfNo').addEventListener('click',closeCfm);
 cfm.addEventListener('click',e=>{if(e.target===cfm)closeCfm()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!cfm.hidden)closeCfm()});
@@ -533,7 +536,7 @@ function renderLists(){for(const k of ['todo','pack']){const ls=items.filter(x=>
  const dn=ls.filter(x=>x.done).length;document.getElementById('p'+k).style.width=(ls.length?dn/ls.length*100:0)+'%'}}
 for(const k of ['todo','pack']){const ul=document.getElementById('l'+k);
  ul.addEventListener('change',e=>{const li=e.target.closest('li');if(li)patchItem(li.dataset.id,{done:e.target.checked})});
- ul.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.sure)delItem(b.closest('li').dataset.id);else{b.dataset.sure=1;b.textContent='確定？';setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent='刪除'}},3000)}})}
+ ul.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const n=items.find(x=>x.id===b.closest('li').dataset.id);if(n)askDelete(n)})}
 const whoEl=document.getElementById('who');whoEl.value=who();whoEl.addEventListener('change',()=>store.set('hk_who',whoEl.value.trim()));
 function renderAll(){renderNotes();renderLists();renderDay(true)}
 
