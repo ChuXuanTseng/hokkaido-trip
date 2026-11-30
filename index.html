@@ -191,13 +191,14 @@ footer p{color:light-dark(#7b4456,#f1c4d1)}
 .src{font-size:13px;color:var(--muted);margin-top:14px}
 .src a{color:inherit}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.prog i{transition:none}}
+#upd{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:60;border:0;border-radius:999px;padding:10px 18px;background:#DD3F62;color:#fff;font:600 14px "Noto Sans TC",sans-serif;box-shadow:0 6px 18px rgba(0,0,0,.2)}
 </style>
 </head>
 <body>
 <nav><div class="wrap">
   <div class="logo"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M13 22s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 21 11c0 6-8 11-8 11z" fill="#DD3F62"/></svg>雪國小旅行</div>
   <div class="links"><a href="#map">路線圖</a><a href="#days">每日行程</a><a href="#notes">注意事項</a><a href="#lists">清單</a><a href="#weather">冬季天氣</a></div>
-  <span class="sync" id="sync">連線中…</span><button class="sync" id="authb" hidden>登入編輯</button>
+  <span class="sync" id="sync">連線中…</span><button class="sync" id="authb" hidden>登入編輯</button><button id="upd" hidden>網站有更新，點我重新整理</button>
 </div></nav>
 
 <header class="band hero" id="top"><div class="wrap">
@@ -868,6 +869,14 @@ renderAll();selectMapDay(0);
 anim=null;Object.assign(cam,fit(S,1.3));
 startDb();
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});
+const BUILD='20261201005949';
+{const ub=document.getElementById('upd'),go=v=>{try{sessionStorage.setItem('hk_upd',v)}catch(e){}location.replace(location.pathname+'?v='+encodeURIComponent(v)+location.hash)};let nv=null;
+ ub.onclick=()=>{if(nv)go(nv)};
+ async function chkUpd(){if(location.protocol!=='https:'||document.visibilityState!=='visible')return;try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const j=await r.json();if(!j.v||j.v===BUILD)return;nv=j.v;
+  let tried=null;try{tried=sessionStorage.getItem('hk_upd')}catch(e){}
+  const ae=document.activeElement,busy=(ae&&/INPUT|TEXTAREA|SELECT/.test(ae.tagName))||playing;
+  if(!busy&&tried!==j.v)go(j.v);else ub.hidden=false}catch(e){}}
+ document.addEventListener('visibilitychange',chkUpd);setInterval(chkUpd,60000);setTimeout(chkUpd,4000)}
 }
 </script>
 </body>
