@@ -357,13 +357,18 @@ const S=[
  ['mgw',5,'11:40','三井花園飯店 札幌 West',141.3492,43.0674,'hotel','taxi','計程車約 5 分（帶行李）','先寄放行李'],
  ['sst',5,'12:00','札幌站商圈・午餐購物',141.3508,43.0686,'food','walk','4–5 分','整個下午都在室內與地下街'],
  ['mgw2',5,'18:30','回飯店',141.3492,43.0674,'hotel','walk','4–5 分',''],
- ['mgw3',6,'10:00','從飯店出發',141.3492,43.0674,'hotel','','',''],
- ['odr',6,'10:40','大通公園東段',141.3545,43.0605,'spot','taxi','計程車約 5–10 分','上午光線拍雪景；風雪大就直接進地下街',0,'w'],
- ['lnc',6,'12:00','午餐',141.3540,43.0594,'food','walk','5 分',''],
- ['plt',6,'13:00','Pole Town 地下街',141.3535,43.0580,'spot','under','地下 5 分',''],
- ['tnk',6,'13:30','狸小路 2–6 丁目',141.3525,43.0574,'spot','walk','3 分','有拱廊，下雪也能逛'],
- ['tvt',6,'16:30','札幌電視塔',141.3564,43.0611,'spot','taxi','計程車約 5 分','17:14 日落＋夜景；營業到 22:00',0,'w'],
- ['ssk',6,'18:00','薄野晚餐',141.3532,43.0555,'food','taxi','計程車約 5 分',''],
+ ['mgw3',6,'09:15','從飯店出發',141.3492,43.0674,'hotel','','',''],
+ ['sst3',6,'09:30','札幌站・JR 往小樽',141.3508,43.0686,'transit','walk','約 5 分','白天班次多，搭特別快速或快速'],
+ ['otr',6,'10:10','小樽站',140.9937,43.1977,'transit','train','特別快速約 34 分','下雪時可能誤點'],
+ ['ocn',6,'10:25','小樽運河',141.0012,43.1983,'spot','walk','約 10 分','先拍運河和煤氣燈',0,'w'],
+ ['skm',6,'10:50','堺町通・海鮮午餐',141.0040,43.1935,'food','walk','約 5–10 分','邊走邊逛，中午吃海鮮'],
+ ['mbx',6,'12:30','小樽音樂盒堂',141.0070,43.1903,'spot','walk','約 5–10 分','本館 9–18 時；2 號館小演奏會 12 時、14 時都有'],
+ ['mot',6,'14:15','南小樽站・JR 回札幌',141.0035,43.1887,'transit','walk','約 7 分',''],
+ ['sst4',6,'15:00','札幌站',141.3508,43.0686,'transit','train','約 35–45 分',''],
+ ['mgw6',6,'15:10','回飯店休息',141.3492,43.0674,'hotel','walk','約 5 分','放戰利品、喝杯熱的'],
+ ['tvt',6,'16:30','札幌電視塔',141.3564,43.0611,'spot','taxi','計程車約 5–10 分','17:14 日落＋夜景；營業到 22:00',0,'w'],
+ ['tnk',6,'17:45','狸小路',141.3525,43.0574,'spot','taxi','計程車約 5 分','有拱廊，晚餐前逛一下'],
+ ['ssk',6,'18:45','薄野晚餐',141.3532,43.0555,'food','walk','約 3–5 分',''],
  ['mgw4',6,'20:00','回飯店',141.3492,43.0674,'hotel','sub','南北線 すすきの→さっぽろ',''],
  ['mgw5',7,'10:00','退房',141.3492,43.0674,'hotel','','',''],
  ['sst2',7,'10:30','札幌站・JR 快速 Airport',141.3508,43.0686,'transit','walk','4–5 分','下雪時列車可能延誤，提早出門'],
@@ -386,9 +391,9 @@ const DAYS=[
  {d:5,date:'2/21',wd:'日',title:'登別 → 札幌站商圈',city:'札幌',sun:['6:25','17:13'],tp:[0.4,-6.2],
   why:['雪天巴士可能誤點，下午只排札幌站周邊的百貨與地下街，不排需要準時的行程。','2027 札幌雪祭是 2/4–2/11，我們到的時候已經結束，大通公園不會有大雪像。'],
   bk:['前一天跟櫃台確認站牌位置，09:10 到站牌等。','還沒到入住時間就先寄放行李，不假設能提早入住。']},
- {d:6,date:'2/22',wd:'一',title:'大通・狸小路・電視塔夜景',city:'札幌',sun:['6:23','17:14'],tp:[0.4,-6.2],
-  why:['大通公園雪景改在上午拍，光線好、人也少。','電視塔從中午改到 16:30：日落約 17:14，一次看夕陽和札幌夜景（營業 9:00–22:00）。','步行 15 分以上的路段改搭計程車（飯店→大通、狸小路→電視塔、電視塔→薄野）；其他短程走地下街與有拱廊的狸小路。'],
-  bk:['風雪大 → 大通只在地下街出口拍一張，直接進 Aurora Town。','飯店到地下街之間仍有地面路段，走慢一點。']},
+ {d:6,date:'2/22',wd:'一',title:'小樽半日・電視塔夜景',city:'小樽・札幌',sun:['6:23','17:14'],tp:[0.4,-6.2],
+  why:['上午去小樽：札幌到小樽搭特別快速約 34 分，上午光線柔和，運河、堺町通、音樂盒堂一路往南走，回程直接從南小樽站上車。','14:15 就回札幌，下午先回飯店休息，16:30 再出門看電視塔夕陽和夜景（營業到 22:00）。','2/22 是週一，小樽人比週末少。'],
+  bk:['雪很大或 JR 誤點 → 取消小樽，改逛大通地下街和 Pole Town。','小樽戶外比札幌冷，運河拍完就進店取暖。','狸小路逛不完沒關係，Day 5 下午已經逛過札幌站商圈。']},
  {d:7,date:'2/23',wd:'二',title:'札幌 → 新千歲 → 回家',city:'札幌',sun:['6:22','17:15'],tp:[0.4,-6.2],
   why:['下雪時 JR 可能延誤，維持 10:00 出門、11:30 前到報到區，給延誤留餘裕。'],
   bk:['Airport 指定席 1/23 台灣 09:00 開賣，是否購買還沒決定。']},
@@ -522,13 +527,13 @@ function renderAll(){renderNotes();renderLists();renderDay(true)}
 
 /* ---------- daylight chart ---------- */
 {const mm=t=>{const[a,b]=t.split(':').map(Number);return a*60+b},A=5*60,B=20*60,pc=m=>((m-A)/(B-A)*100).toFixed(2);
- const KEY={1:['16:30'],2:['16:15','18:00'],3:['16:15'],4:['14:30','19:30'],5:['11:15'],6:['10:40','16:30'],7:['10:30']};
+ const KEY={1:['16:30'],2:['16:15','18:00'],3:['16:15'],4:['14:30','19:30'],5:['11:15'],6:['10:25','16:30'],7:['10:30']};
  document.getElementById('dl').innerHTML=`<div class="ax"><span></span><div><span>5:00</span><span>9:00</span><span>13:00</span><span>17:00</span><span>20:00</span></div><span></span></div>`+
  DAYS.map(d=>`<div class="row"><span>Day ${d.d} ${d.date}</span><div class="bar"><i style="left:${pc(mm(d.sun[0]))}%;right:${(100-pc(mm(d.sun[1])))}%"></i>${KEY[d.d].map(k=>`<u style="left:calc(${pc(mm(k))}% - 2px)" title="${k}"></u>`).join('')}</div><span>${d.sun[0]}–${d.sun[1]}</span></div>`).join('')+
  `<p class="small">函館（Day 1–4）與札幌（Day 5–7）日出日落為同日期往年資料推估，誤差約 1–2 分鐘。</p>`}
 
 /* ---------- 3D map (WebGL terrain + overlay) ---------- */
-const COAST=[[140.20,41.40],[140.10,41.43],[140.02,41.55],[140.12,41.87],[139.98,42.12],[139.85,42.45],[140.05,42.70],[140.23,42.80],[140.50,42.98],[140.34,43.33],[140.53,43.30],[140.78,43.20],[141.00,43.19],[141.32,43.25],[141.38,43.60],[141.63,43.95],[141.65,44.40],[141.67,44.88],[141.68,45.40],[141.94,45.52],[142.58,44.94],[143.35,44.36],[144.27,44.02],[144.66,43.91],[145.33,44.35],[145.19,44.02],[145.12,43.66],[145.30,43.58],[145.58,43.33],[145.82,43.38],[145.10,43.08],[144.38,42.98],[143.32,42.29],[143.25,41.93],[142.77,42.16],[142.37,42.33],[141.95,42.55],[141.60,42.63],[141.35,42.55],[141.10,42.443],[140.98,42.36],[140.93,42.30],[140.98,42.34],[140.86,42.47],[140.60,42.55],[140.37,42.55],[140.28,42.25],[140.45,42.12],[140.58,42.10],[140.82,42.03],[141.05,41.90],[141.18,41.81],[141.00,41.73],[140.83,41.765],[140.79,41.776],[140.755,41.772],[140.738,41.766],[140.726,41.752],[140.705,41.747],[140.690,41.757],[140.700,41.765],[140.712,41.7685],[140.723,41.771],[140.724,41.776],[140.726,41.784],[140.70,41.81],[140.655,41.818],[140.55,41.76],[140.43,41.68],[140.40,41.58],[140.25,41.48]].map(([a,b])=>P(a,b));
+const COAST=[[140.20,41.40],[140.10,41.43],[140.02,41.55],[140.12,41.87],[139.98,42.12],[139.85,42.45],[140.05,42.70],[140.23,42.80],[140.50,42.98],[140.34,43.33],[140.53,43.30],[140.78,43.20],[140.95,43.212],[141.00,43.207],[141.02,43.202],[141.05,43.196],[141.32,43.25],[141.38,43.60],[141.63,43.95],[141.65,44.40],[141.67,44.88],[141.68,45.40],[141.94,45.52],[142.58,44.94],[143.35,44.36],[144.27,44.02],[144.66,43.91],[145.33,44.35],[145.19,44.02],[145.12,43.66],[145.30,43.58],[145.58,43.33],[145.82,43.38],[145.10,43.08],[144.38,42.98],[143.32,42.29],[143.25,41.93],[142.77,42.16],[142.37,42.33],[141.95,42.55],[141.60,42.63],[141.35,42.55],[141.10,42.443],[140.98,42.36],[140.93,42.30],[140.98,42.34],[140.86,42.47],[140.60,42.55],[140.37,42.55],[140.28,42.25],[140.45,42.12],[140.58,42.10],[140.82,42.03],[141.05,41.90],[141.18,41.81],[141.00,41.73],[140.83,41.765],[140.79,41.776],[140.755,41.772],[140.738,41.766],[140.726,41.752],[140.705,41.747],[140.690,41.757],[140.700,41.765],[140.712,41.7685],[140.723,41.771],[140.724,41.776],[140.726,41.784],[140.70,41.81],[140.655,41.818],[140.55,41.76],[140.43,41.68],[140.40,41.58],[140.25,41.48]].map(([a,b])=>P(a,b));
 function inPoly(p,poly){let c=false;for(let i=0,j=poly.length-1;i<poly.length;j=i++){const[a,b]=poly[i],[d,e]=poly[j];if((b>p[1])!==(e>p[1])&&p[0]<(d-a)*(p[1]-b)/(e-b)+a)c=!c}return c}
 const MT=[[140.7046,41.7590,.30,.75],[141.166,41.805,.6,2.5],[140.78,41.89,.45,4],[140.64,41.88,.55,4],[140.677,42.063,1.1,4.5],[140.35,41.75,.7,6],[140.25,41.55,.6,6],[140.15,41.95,.8,7],[140.30,42.20,.9,7],[140.33,42.42,1.0,5],[140.811,42.827,1.9,5.5],[140.65,42.86,1.2,5],[140.839,42.544,.7,2.5],[141.05,42.65,1.2,5],[141.165,42.505,.45,2.5],[141.377,42.690,1.0,3],[141.285,42.793,1.3,3],[141.13,42.95,1.2,6],[141.196,43.079,1.0,3.5],[141.322,43.023,.5,1.2],[141.05,43.02,.9,6],[141.9,42.9,.5,10]].map(m=>({xy:P(m[0],m[1]),h:m[2],r:m[3]}));
 const DIP={xy:P(141.1505,42.4985),r:.28};
@@ -536,7 +541,7 @@ const FLATS=[[P(140.74,41.785),4.5],[P(141.35,43.065),7],[P(141.10,42.45),2],[P(
 const nz=(x,y)=>Math.sin(x*.21+Math.cos(y*.17))*.5+Math.sin(y*.13+x*.07)*.35+Math.sin((x+y)*.31)*.15;
 function sdist(x,y){let m=1e9;const n=COAST.length;for(let i=0,j=n-1;i<n;j=i++){const[a,b]=COAST[j],[c,d]=COAST[i],ex=c-a,ey=d-b,l=ex*ex+ey*ey,t=l?Math.max(0,Math.min(1,((x-a)*ex+(y-b)*ey)/l)):0,dx=x-a-ex*t,dy=y-b-ey*t;m=Math.min(m,dx*dx+dy*dy)}m=Math.sqrt(m);return inPoly([x,y],COAST)?m:-m}
 function hgt(x,y){return inPoly([x,y],COAST)?.012:-.02}
-const GM={hkd:'函館空港',hst:'函館駅',ctm:'センチュリーマリーナ函館',mjk:'はこだて明治館',knm:'金森赤レンガ倉庫',hmz:'八幡坂 函館',mtm:'函館ハリストス正教会',rpw:'函館山ロープウェイ 山麓駅',mth:'函館山展望台',jjg:'十字街 電停 函館',asi:'函館朝市',gtw:'五稜郭タワー',gpk:'五稜郭公園',gdn:'五稜郭公園前 電停',nst:'登別駅',tkm:'第一滝本館',tkm3:'第一滝本前 バス停',jgk:'登別地獄谷',onb:'登別地獄谷 鬼火の路',mgw:'三井ガーデンホテル札幌ウエスト',sst:'札幌駅',odr:'大通公園',plt:'ポールタウン 札幌',tnk:'狸小路商店街',tvt:'さっぽろテレビ塔',ssk:'すすきの駅',cts:'新千歳空港 国際線ターミナル'};
+const GM={hkd:'函館空港',hst:'函館駅',ctm:'センチュリーマリーナ函館',mjk:'はこだて明治館',knm:'金森赤レンガ倉庫',hmz:'八幡坂 函館',mtm:'函館ハリストス正教会',rpw:'函館山ロープウェイ 山麓駅',mth:'函館山展望台',jjg:'十字街 電停 函館',asi:'函館朝市',gtw:'五稜郭タワー',gpk:'五稜郭公園',gdn:'五稜郭公園前 電停',nst:'登別駅',tkm:'第一滝本館',tkm3:'第一滝本前 バス停',jgk:'登別地獄谷',ocn:'小樽運河 浅草橋',skm:'堺町通り 小樽',mbx:'小樽オルゴール堂 本館',otr:'小樽駅',mot:'南小樽駅',onb:'登別地獄谷 鬼火の路',mgw:'三井ガーデンホテル札幌ウエスト',sst:'札幌駅',odr:'大通公園',plt:'ポールタウン 札幌',tnk:'狸小路商店街',tvt:'さっぽろテレビ塔',ssk:'すすきの駅',cts:'新千歳空港 国際線ターミナル'};
 const gmUrl=s=>{const q=GM[s.id]||GM[s.id.replace(/\d+$/,'')];return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q||(s.lat+','+s.lon))};
 const CITY=[['函館',140.735,41.79],['登別溫泉',141.147,42.50],['札幌',141.35,43.07],['新千歲機場',141.68,42.79]].map(c=>({n:c[0],xy:P(c[1],c[2])}));
 
@@ -712,14 +717,14 @@ document.getElementById('zout').onclick=()=>flyTo({d:Math.min(900,cam.d*1.8)},50
 document.getElementById('zfit').onclick=()=>selectMapDay(mapDay);
 // pointer
 const ptrs=new Map();let downAt=null,moved=0,lastPinch=null;
-cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});downAt={x:e.clientX,y:e.clientY,b:e.button,sh:e.shiftKey};moved=0;lastPinch=null;anim=null;stopPlay()});
+cv.addEventListener('pointerdown',e=>{if(playing)return;cv.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});downAt={x:e.clientX,y:e.clientY,b:e.button,sh:e.shiftKey};moved=0;lastPinch=null;anim=null;stopPlay()});
 cv.addEventListener('pointermove',e=>{const p=ptrs.get(e.pointerId);if(!p)return;const dx=e.clientX-p.x,dy=e.clientY-p.y;p.x=e.clientX;p.y=e.clientY;moved+=Math.abs(dx)+Math.abs(dy);
  if(ptrs.size===1){if(downAt&&(downAt.b===2||downAt.sh))pan(dx,dy);else{cam.yaw-=dx*.006;cam.pitch=Math.max(.42,Math.min(1.5,cam.pitch+dy*.005))}}
  else if(ptrs.size===2){const [a,b]=[...ptrs.values()],dist=Math.hypot(a.x-b.x,a.y-b.y),mx=(a.x+b.x)/2,my=(a.y+b.y)/2;if(lastPinch){cam.d=Math.max(.3,Math.min(900,cam.d*lastPinch.dist/dist));pan(mx-lastPinch.mx,my-lastPinch.my)}lastPinch={dist,mx,my}}
  dirty=true});
 const up=e=>{ptrs.delete(e.pointerId);lastPinch=null;if(ptrs.size===0&&downAt&&moved<6){const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;let best=null,bd=26;for(const h of hits){const d=Math.hypot(h.x-x,h.y-y);if(d<bd){bd=d;best=h}}if(best){if(!mapDay){selectMapDay(best.s.day,true)}else focusStop(best.s)}}downAt=null};
 cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);cv.addEventListener('contextmenu',e=>e.preventDefault());
-cv.addEventListener('wheel',e=>{e.preventDefault();anim=null;cam.d=Math.max(.3,Math.min(900,cam.d*Math.exp(e.deltaY*.0015)));dirty=true},{passive:false});
+cv.addEventListener('wheel',e=>{if(playing)return;e.preventDefault();anim=null;cam.d=Math.max(.3,Math.min(900,cam.d*Math.exp(e.deltaY*.0015)));dirty=true},{passive:false});
 function pan(dx,dy){const k=cam.d/F,fx=Math.sin(cam.yaw),fy=Math.cos(cam.yaw),rx=fy,ry=-fx,s=1/Math.max(.35,Math.sin(cam.pitch));cam.tx-=(rx*dx-fx*dy*s)*k;cam.ty-=(ry*dx-fy*dy*s)*k}
 window.addEventListener('keydown',e=>{if(document.activeElement!==cv)return;if(e.key==='ArrowLeft')cam.yaw+=.1;else if(e.key==='ArrowRight')cam.yaw-=.1;else if(e.key==='+'||e.key==='=')cam.d/=1.3;else if(e.key==='-')cam.d*=1.3;else return;e.preventDefault();dirty=true});
 cv.tabIndex=0;
@@ -794,12 +799,13 @@ const IC={
  station(g){g.fillStyle='#fff7ee';rrect(g,-15,-16,30,16,2);g.fill();g.fillStyle='#7ba7d9';g.beginPath();g.moveTo(-17,-16);g.lineTo(0,-24);g.lineTo(17,-16);g.fill();g.fillStyle='#fff';g.beginPath();g.arc(0,-19,3,0,Math.PI*2);g.fill();g.strokeStyle='#3B2A3A';g.lineWidth=.8;g.beginPath();g.moveTo(0,-19);g.lineTo(0,-21);g.moveTo(0,-19);g.lineTo(1.5,-19);g.stroke();g.fillStyle='#cfe9f7';g.fillRect(-11,-11,6,6);g.fillRect(5,-11,6,6);g.fillStyle='#c98b4f';g.fillRect(-3,-9,6,9)},
  hotel(g){g.fillStyle='#fff2f4';rrect(g,-13,-26,26,26,3);g.fill();g.fillStyle='#F7C3CF';g.fillRect(-13,-28,26,4);g.fillStyle='#cfe9f7';for(let r=0;r<3;r++)for(let c=0;c<3;c++)g.fillRect(-9+c*7,-21+r*6,4,3.5);g.fillStyle='#DD3F62';g.beginPath();g.moveTo(0,-31);g.bezierCurveTo(-5,-35,-3,-40,0,-37);g.bezierCurveTo(3,-40,5,-35,0,-31);g.fill()},
  mountain(g){g.fillStyle='#e7d6e6';g.beginPath();g.moveTo(-20,0);g.quadraticCurveTo(-6,-30,0,-32);g.quadraticCurveTo(6,-30,20,0);g.closePath();g.fill();g.fillStyle='#fff';g.beginPath();g.moveTo(-8.5,-19);g.quadraticCurveTo(-4,-30,0,-32);g.quadraticCurveTo(4,-30,8.5,-19);g.lineTo(4,-21);g.lineTo(0,-17);g.lineTo(-4,-21);g.closePath();g.fill();g.fillStyle='rgba(154,91,209,.12)';g.beginPath();g.moveTo(0,-32);g.quadraticCurveTo(6,-30,20,0);g.lineTo(4,0);g.closePath();g.fill()},
+ musicbox(g){g.fillStyle='#c98b4f';rrect(g,-13,-14,26,14,2);g.fill();g.fillStyle='#e8b26a';g.fillRect(-13,-14,26,3);g.save();g.translate(-13,-14);g.rotate(-.5);g.fillStyle='#d99a5a';rrect(g,0,-12,26,12,2);g.fill();g.restore();g.fillStyle='#DD3F62';g.beginPath();g.arc(2,-20,3.2,0,Math.PI*2);g.fill();g.strokeStyle='#3B2A3A';g.lineWidth=1.4;g.beginPath();g.moveTo(8,-28);g.lineTo(8,-20);g.moveTo(14,-30);g.lineTo(14,-22);g.moveTo(8,-28);g.lineTo(14,-30);g.stroke();g.fillStyle='#3B2A3A';g.beginPath();g.ellipse(7,-20,2,1.5,0,0,Math.PI*2);g.ellipse(13,-22,2,1.5,0,0,Math.PI*2);g.fill()},
  tree(g){g.fillStyle='#5e9c7f';g.beginPath();g.moveTo(0,-30);g.lineTo(-10,-12);g.lineTo(10,-12);g.fill();g.beginPath();g.moveTo(0,-22);g.lineTo(-12,-3);g.lineTo(12,-3);g.fill();g.fillStyle='#fff';g.beginPath();g.moveTo(0,-30);g.lineTo(-5,-21);g.quadraticCurveTo(0,-19,5,-21);g.fill();g.beginPath();g.moveTo(-8,-12);g.quadraticCurveTo(0,-9,8,-12);g.lineTo(6,-15);g.quadraticCurveTo(0,-12,-6,-15);g.fill();g.fillStyle='#8a5a44';g.fillRect(-2,-3,4,3)},
  fox(g){g.fillStyle='#f08a4b';g.beginPath();g.ellipse(8,-6,7,4,-.5,0,Math.PI*2);g.fill();g.fillStyle='#fff';g.beginPath();g.arc(13,-9,2.6,0,Math.PI*2);g.fill();g.fillStyle='#f08a4b';g.beginPath();g.ellipse(0,-8,6,8,0,0,Math.PI*2);g.fill();g.beginPath();g.arc(0,-19,6,0,Math.PI*2);g.fill();g.beginPath();g.moveTo(-6,-21);g.lineTo(-5,-29);g.lineTo(-1,-24);g.moveTo(6,-21);g.lineTo(5,-29);g.lineTo(1,-24);g.fill();
   g.fillStyle='#fff';g.beginPath();g.ellipse(0,-16,4,2.6,0,0,Math.PI*2);g.ellipse(0,-6,3.4,5,0,0,Math.PI*2);g.fill();g.fillStyle='#3B2A3A';g.beginPath();g.arc(-2.4,-20,1,0,Math.PI*2);g.arc(2.4,-20,1,0,Math.PI*2);g.arc(0,-17,1,0,Math.PI*2);g.fill()},
  tram(g){drawTram(g,0)},gondola(g){g.strokeStyle='#4a3a4a';g.lineWidth=1.4;g.beginPath();g.moveTo(-16,-36);g.lineTo(16,-30);g.stroke();g.translate(0,-33);drawGondola(g,0)},
 };
-const DECO={ctm:['hotel'],mjk:['brick'],knm:['brick'],hmz:['lamp'],mtm:['church'],mth:['nightview'],onb:['lamp'],asi:['donburi'],gtw:['tower'],gpk:['star'],tkm:['hotel'],jgk:['oni'],mgw:['hotel'],odr:['snowman'],tnk:['tanuki'],tvt:['tvtower']};
+const DECO={ctm:['hotel'],mjk:['brick'],knm:['brick'],hmz:['lamp'],mtm:['church'],mth:['nightview'],onb:['lamp'],ocn:['lamp'],mbx:['musicbox'],asi:['donburi'],gtw:['tower'],gpk:['star'],tkm:['hotel'],jgk:['oni'],mgw:['hotel'],odr:['snowman'],tnk:['tanuki'],tvt:['tvtower']};
 const EMB=[[140.735,41.79,['squid','star']],[141.147,42.50,['oni','onsen']],[141.35,43.07,['tvtower','ramen']],[141.68,42.79,['gift']]].map(e=>({xy:P(e[0],e[1]),ic:e[2]}));
 const SCAT=[];{let sd=23;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647,TY=['tree','tree','tree','snowman','fox'];
  const far=(x,y,r)=>S.every(s=>Math.hypot(s.xy[0]-x,s.xy[1]-y)>r);
