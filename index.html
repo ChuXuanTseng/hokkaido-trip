@@ -87,6 +87,7 @@ nav a:hover{background:var(--pinkS)}
 .mbar>*{pointer-events:auto}
 .cap{position:absolute;left:12px;top:12px;max-width:min(320px,70%);background:var(--card);border-radius:18px;padding:10px 14px;box-shadow:0 4px 0 rgba(0,0,0,.1);display:none}
 .cap.show{display:block}
+.cap.mini{padding:7px 12px;max-width:min(260px,60%)}.cap.mini p{display:none}.cap.mini b{font-size:16px}
 .cap small{color:var(--berry);font-size:13px}
 .cap b{display:block;font:400 19px/1.25 Huninn,sans-serif}
 .cap p{font-size:14px;color:var(--muted);margin:2px 0 0}
@@ -698,6 +699,16 @@ requestAnimationFrame(loop);
 const mchips=document.getElementById('mchips'),slist=document.getElementById('slist');
 mchips.innerHTML=`<button data-d="0">全部</button>`+DAYS.map(d=>`<button data-d="${d.d}">D${d.d} ${d.date}</button>`).join('');
 mchips.addEventListener('click',e=>{const b=e.target.closest('button');if(b)selectMapDay(+b.dataset.d,true)});
+function safeFit(t,pts){const sv={tx:cam.tx,ty:cam.ty,d:cam.d,yaw:cam.yaw,pitch:cam.pitch},b=Object.assign({},sv,t);
+ const top=cap.classList.contains('show')?cap.offsetTop+cap.offsetHeight+10:14,L0=14,R0=W-66,B0=H-70;if(B0-top<80||R0-L0<80)return t;
+ for(let it=0;it<5;it++){Object.assign(cam,b);camUpdate();let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;
+  for(const p of pts(b)){const q=proj(p[0],p[1],p[2]||0);if(!q)continue;x0=Math.min(x0,q[0]-38);x1=Math.max(x1,q[0]+38);y0=Math.min(y0,q[1]-54);y1=Math.max(y1,q[1]+16)}
+  if(x0>x1)break;const f=Math.max((x1-x0)/(R0-L0),(y1-y0)/(B0-top));
+  const c=proj(b.tx,b.ty,0),cx=proj(b.tx+.1,b.ty,0),cy=proj(b.tx,b.ty+.1,0);if(!c||!cx||!cy)break;
+  const dx=(x0+x1)/2-(L0+R0)/2,dy=(y0+y1)/2-(top+B0)/2,a=(cx[0]-c[0])/.1,bb=(cy[0]-c[0])/.1,cc=(cx[1]-c[1])/.1,dd=(cy[1]-c[1])/.1,det=a*dd-bb*cc;
+  if(Math.abs(det)>1e-9){b.tx+=(dd*dx-bb*dy)/det;b.ty+=(-cc*dx+a*dy)/det}
+  if(f>1.02||f<.75)b.d*=Math.min(3,Math.max(.75,f*1.05))}
+ Object.assign(cam,sv);camUpdate();return{tx:b.tx,ty:b.ty,d:b.d}}
 function selectMapDay(d,fromChip){mapDay=d;sel=null;cap.classList.remove('show');stopPlay();for(const b of mchips.children)b.classList.toggle('on',+b.dataset.d===d);
  document.getElementById('play').disabled=!d;document.getElementById('play').style.opacity=d?1:.5;
  flyTo(fit(d?S.filter(s=>s.day===d&&s.kind!=='virt'):S,d?1.45:1.3),1600);renderSlist();
@@ -709,13 +720,13 @@ slist.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)retu
 function focusStop(s,cb,dur){sel=s;showCap(s);renderSlist();const d=s.day===mapDay&&cam.d>40&&!cb?6:Math.min(cam.d,s.kind==='virt'?200:3.2);flyTo({tx:s.xy[0],ty:s.xy[1]-d*.1,d:Math.max(1.4,d)},dur||1300,cb)}
 function showCap(s){cap.innerHTML=`<small>Day ${s.day} · ${s.t||''}${s.mode?' · '+MODES[s.mode]:''}</small><b>${esc(s.name)}</b>${s.note?`<p>${esc(s.note)}</p>`:''}${s.kind!=='virt'?`<p><a href="${gmUrl(s)}" target="_blank" rel="noopener">在 Google 地圖開啟 ↗</a></p>`:''}`;cap.classList.add('show')}
 let playing=false;const playB=document.getElementById('play');
-function stopPlay(){playing=false;travel=null;curLeg=null;playB.textContent='▶ 播放這一天'}
-playB.addEventListener('click',()=>{if(playing){stopPlay();return}if(!mapDay)return;playing=true;playB.textContent='■ 停止';const st=S.filter(s=>s.day===mapDay);let i=0;
- const step=()=>{if(!playing)return;if(i>=st.length){stopPlay();flyTo(fit(st.filter(s=>s.kind!=='virt')),1600);return}const s=st[i],pv=st[i-1];i++;
-  if(!pv){sel=s.kind==='virt'?null:s;showCap(s);renderSlist();flyTo({tx:s.xy[0],ty:s.xy[1],d:s.kind==='virt'?260:2.5},1300,()=>setTimeout(step,800));return}
+function stopPlay(){playing=false;travel=null;curLeg=null;cap.classList.remove('mini');playB.textContent='▶ 播放這一天'}
+playB.addEventListener('click',()=>{if(playing){stopPlay();return}if(!mapDay)return;playing=true;cap.classList.add('mini');playB.textContent='■ 停止';const st=S.filter(s=>s.day===mapDay);let i=0;
+ const step=()=>{if(!playing)return;if(i>=st.length){stopPlay();cap.classList.remove('show');sel=null;renderSlist();flyTo(fit(st.filter(s=>s.kind!=='virt')),1600);return}const s=st[i],pv=st[i-1];i++;
+  if(!pv){sel=s.kind==='virt'?null:s;showCap(s);renderSlist();flyTo(safeFit({tx:s.xy[0],ty:s.xy[1],d:s.kind==='virt'?260:2.5},()=>[[s.xy[0],s.xy[1],0]]),1300,()=>setTimeout(step,800));return}
   const L=Math.hypot(s.xy[0]-pv.xy[0],s.xy[1]-pv.xy[1]),d=Math.max(1.6,Math.min(L*1.6+.9,280));
   curLeg={a:pv,b:s,d:s.day,pending:true};travel=null;sel=null;showCap(s);renderSlist();
-  flyTo({tx:(s.xy[0]+pv.xy[0])/2,ty:(s.xy[1]+pv.xy[1])/2-d*.08,d},1500,()=>{if(!playing)return;const D=legDur(pv,s);if(curLeg)curLeg.pending=false;travel=reduce?null:{a:pv,b:s,st:performance.now(),dur:D};
+  flyTo(safeFit({tx:(s.xy[0]+pv.xy[0])/2,ty:(s.xy[1]+pv.xy[1])/2-d*.08,d},()=>legPts(pv,s)),1500,()=>{if(!playing)return;const D=legDur(pv,s);if(curLeg)curLeg.pending=false;travel=reduce?null:{a:pv,b:s,st:performance.now(),dur:D};
    setTimeout(()=>{if(!playing)return;travel=null;sel=s.kind==='virt'?null:s;renderSlist();dirty=true;setTimeout(step,1200)},reduce?700:D)})};step()});
 document.getElementById('night').addEventListener('click',e=>{night=!night;e.currentTarget.classList.toggle('on',night);box.classList.toggle('night',night);dirty=true});
 document.getElementById('night').classList.toggle('on',night);box.classList.toggle('night',night);
